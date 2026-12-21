@@ -30,25 +30,25 @@ import org.jetbrains.annotations.NotNull;
 public final class AsnWhoisLookupResponseParsedWhoisResponseAutNumsItem {
   private final String autNum;
 
-  private final String asHandle;
+  private final Optional<String> asHandle;
 
-  private final String asName;
+  private final Optional<String> asName;
 
   private final List<String> techContacts;
 
-  private final List<String> abuseContacts;
+  private final Optional<List<String>> abuseContacts;
 
-  private final String dateCreated;
+  private final Optional<String> dateCreated;
 
-  private final String dateUpdated;
+  private final Optional<String> dateUpdated;
 
   private final String source;
 
-  private final Optional<String> description;
+  private final Optional<List<String>> description;
 
   private final Optional<String> country;
 
-  private final Optional<List<String>> status;
+  private final Optional<String> status;
 
   private final Optional<List<String>> memberOf;
 
@@ -76,10 +76,11 @@ public final class AsnWhoisLookupResponseParsedWhoisResponseAutNumsItem {
 
   private final Map<String, Object> additionalProperties;
 
-  private AsnWhoisLookupResponseParsedWhoisResponseAutNumsItem(String autNum, String asHandle,
-      String asName, List<String> techContacts, List<String> abuseContacts, String dateCreated,
-      String dateUpdated, String source, Optional<String> description, Optional<String> country,
-      Optional<List<String>> status, Optional<List<String>> memberOf,
+  private AsnWhoisLookupResponseParsedWhoisResponseAutNumsItem(String autNum,
+      Optional<String> asHandle, Optional<String> asName, List<String> techContacts,
+      Optional<List<String>> abuseContacts, Optional<String> dateCreated,
+      Optional<String> dateUpdated, String source, Optional<List<String>> description,
+      Optional<String> country, Optional<String> status, Optional<List<String>> memberOf,
       Optional<List<String>> importVia, Optional<List<String>> import_,
       Optional<List<String>> mpImport, Optional<List<String>> exportVia,
       Optional<List<String>> export, Optional<List<String>> mpExport,
@@ -118,12 +119,12 @@ public final class AsnWhoisLookupResponseParsedWhoisResponseAutNumsItem {
   }
 
   @JsonProperty("as_handle")
-  public String getAsHandle() {
+  public Optional<String> getAsHandle() {
     return asHandle;
   }
 
   @JsonProperty("as_name")
-  public String getAsName() {
+  public Optional<String> getAsName() {
     return asName;
   }
 
@@ -133,17 +134,17 @@ public final class AsnWhoisLookupResponseParsedWhoisResponseAutNumsItem {
   }
 
   @JsonProperty("abuse_contacts")
-  public List<String> getAbuseContacts() {
+  public Optional<List<String>> getAbuseContacts() {
     return abuseContacts;
   }
 
   @JsonProperty("date_created")
-  public String getDateCreated() {
+  public Optional<String> getDateCreated() {
     return dateCreated;
   }
 
   @JsonProperty("date_updated")
-  public String getDateUpdated() {
+  public Optional<String> getDateUpdated() {
     return dateUpdated;
   }
 
@@ -153,7 +154,7 @@ public final class AsnWhoisLookupResponseParsedWhoisResponseAutNumsItem {
   }
 
   @JsonProperty("description")
-  public Optional<String> getDescription() {
+  public Optional<List<String>> getDescription() {
     return description;
   }
 
@@ -163,7 +164,7 @@ public final class AsnWhoisLookupResponseParsedWhoisResponseAutNumsItem {
   }
 
   @JsonProperty("status")
-  public Optional<List<String>> getStatus() {
+  public Optional<String> getStatus() {
     return status;
   }
 
@@ -257,25 +258,9 @@ public final class AsnWhoisLookupResponseParsedWhoisResponseAutNumsItem {
   }
 
   public interface AutNumStage {
-    AsHandleStage autNum(@NotNull String autNum);
+    SourceStage autNum(@NotNull String autNum);
 
     Builder from(AsnWhoisLookupResponseParsedWhoisResponseAutNumsItem other);
-  }
-
-  public interface AsHandleStage {
-    AsNameStage asHandle(@NotNull String asHandle);
-  }
-
-  public interface AsNameStage {
-    DateCreatedStage asName(@NotNull String asName);
-  }
-
-  public interface DateCreatedStage {
-    DateUpdatedStage dateCreated(@NotNull String dateCreated);
-  }
-
-  public interface DateUpdatedStage {
-    SourceStage dateUpdated(@NotNull String dateUpdated);
   }
 
   public interface SourceStage {
@@ -289,29 +274,43 @@ public final class AsnWhoisLookupResponseParsedWhoisResponseAutNumsItem {
 
     _FinalStage additionalProperties(Map<String, Object> additionalProperties);
 
+    _FinalStage asHandle(Optional<String> asHandle);
+
+    _FinalStage asHandle(String asHandle);
+
+    _FinalStage asName(Optional<String> asName);
+
+    _FinalStage asName(String asName);
+
     _FinalStage techContacts(List<String> techContacts);
 
     _FinalStage addTechContacts(String techContacts);
 
     _FinalStage addAllTechContacts(List<String> techContacts);
 
+    _FinalStage abuseContacts(Optional<List<String>> abuseContacts);
+
     _FinalStage abuseContacts(List<String> abuseContacts);
 
-    _FinalStage addAbuseContacts(String abuseContacts);
+    _FinalStage dateCreated(Optional<String> dateCreated);
 
-    _FinalStage addAllAbuseContacts(List<String> abuseContacts);
+    _FinalStage dateCreated(String dateCreated);
 
-    _FinalStage description(Optional<String> description);
+    _FinalStage dateUpdated(Optional<String> dateUpdated);
 
-    _FinalStage description(String description);
+    _FinalStage dateUpdated(String dateUpdated);
+
+    _FinalStage description(Optional<List<String>> description);
+
+    _FinalStage description(List<String> description);
 
     _FinalStage country(Optional<String> country);
 
     _FinalStage country(String country);
 
-    _FinalStage status(Optional<List<String>> status);
+    _FinalStage status(Optional<String> status);
 
-    _FinalStage status(List<String> status);
+    _FinalStage status(String status);
 
     _FinalStage memberOf(Optional<List<String>> memberOf);
 
@@ -365,16 +364,8 @@ public final class AsnWhoisLookupResponseParsedWhoisResponseAutNumsItem {
   @JsonIgnoreProperties(
       ignoreUnknown = true
   )
-  public static final class Builder implements AutNumStage, AsHandleStage, AsNameStage, DateCreatedStage, DateUpdatedStage, SourceStage, _FinalStage {
+  public static final class Builder implements AutNumStage, SourceStage, _FinalStage {
     private String autNum;
-
-    private String asHandle;
-
-    private String asName;
-
-    private String dateCreated;
-
-    private String dateUpdated;
 
     private String source;
 
@@ -402,15 +393,23 @@ public final class AsnWhoisLookupResponseParsedWhoisResponseAutNumsItem {
 
     private Optional<List<String>> memberOf = Optional.empty();
 
-    private Optional<List<String>> status = Optional.empty();
+    private Optional<String> status = Optional.empty();
 
     private Optional<String> country = Optional.empty();
 
-    private Optional<String> description = Optional.empty();
+    private Optional<List<String>> description = Optional.empty();
 
-    private List<String> abuseContacts = new ArrayList<>();
+    private Optional<String> dateUpdated = Optional.empty();
+
+    private Optional<String> dateCreated = Optional.empty();
+
+    private Optional<List<String>> abuseContacts = Optional.empty();
 
     private List<String> techContacts = new ArrayList<>();
+
+    private Optional<String> asName = Optional.empty();
+
+    private Optional<String> asHandle = Optional.empty();
 
     private Map<String, Object> additionalProperties = new HashMap<>();
 
@@ -447,36 +446,8 @@ public final class AsnWhoisLookupResponseParsedWhoisResponseAutNumsItem {
 
     @java.lang.Override
     @JsonSetter("aut_num")
-    public AsHandleStage autNum(@NotNull String autNum) {
+    public SourceStage autNum(@NotNull String autNum) {
       this.autNum = Objects.requireNonNull(autNum, "autNum must not be null");
-      return this;
-    }
-
-    @java.lang.Override
-    @JsonSetter("as_handle")
-    public AsNameStage asHandle(@NotNull String asHandle) {
-      this.asHandle = Objects.requireNonNull(asHandle, "asHandle must not be null");
-      return this;
-    }
-
-    @java.lang.Override
-    @JsonSetter("as_name")
-    public DateCreatedStage asName(@NotNull String asName) {
-      this.asName = Objects.requireNonNull(asName, "asName must not be null");
-      return this;
-    }
-
-    @java.lang.Override
-    @JsonSetter("date_created")
-    public DateUpdatedStage dateCreated(@NotNull String dateCreated) {
-      this.dateCreated = Objects.requireNonNull(dateCreated, "dateCreated must not be null");
-      return this;
-    }
-
-    @java.lang.Override
-    @JsonSetter("date_updated")
-    public SourceStage dateUpdated(@NotNull String dateUpdated) {
-      this.dateUpdated = Objects.requireNonNull(dateUpdated, "dateUpdated must not be null");
       return this;
     }
 
@@ -680,7 +651,7 @@ public final class AsnWhoisLookupResponseParsedWhoisResponseAutNumsItem {
     }
 
     @java.lang.Override
-    public _FinalStage status(List<String> status) {
+    public _FinalStage status(String status) {
       this.status = Optional.ofNullable(status);
       return this;
     }
@@ -690,7 +661,7 @@ public final class AsnWhoisLookupResponseParsedWhoisResponseAutNumsItem {
         value = "status",
         nulls = Nulls.SKIP
     )
-    public _FinalStage status(Optional<List<String>> status) {
+    public _FinalStage status(Optional<String> status) {
       this.status = status;
       return this;
     }
@@ -712,7 +683,7 @@ public final class AsnWhoisLookupResponseParsedWhoisResponseAutNumsItem {
     }
 
     @java.lang.Override
-    public _FinalStage description(String description) {
+    public _FinalStage description(List<String> description) {
       this.description = Optional.ofNullable(description);
       return this;
     }
@@ -722,22 +693,46 @@ public final class AsnWhoisLookupResponseParsedWhoisResponseAutNumsItem {
         value = "description",
         nulls = Nulls.SKIP
     )
-    public _FinalStage description(Optional<String> description) {
+    public _FinalStage description(Optional<List<String>> description) {
       this.description = description;
       return this;
     }
 
     @java.lang.Override
-    public _FinalStage addAllAbuseContacts(List<String> abuseContacts) {
-      if (abuseContacts != null) {
-        this.abuseContacts.addAll(abuseContacts);
-      }
+    public _FinalStage dateUpdated(String dateUpdated) {
+      this.dateUpdated = Optional.ofNullable(dateUpdated);
       return this;
     }
 
     @java.lang.Override
-    public _FinalStage addAbuseContacts(String abuseContacts) {
-      this.abuseContacts.add(abuseContacts);
+    @JsonSetter(
+        value = "date_updated",
+        nulls = Nulls.SKIP
+    )
+    public _FinalStage dateUpdated(Optional<String> dateUpdated) {
+      this.dateUpdated = dateUpdated;
+      return this;
+    }
+
+    @java.lang.Override
+    public _FinalStage dateCreated(String dateCreated) {
+      this.dateCreated = Optional.ofNullable(dateCreated);
+      return this;
+    }
+
+    @java.lang.Override
+    @JsonSetter(
+        value = "date_created",
+        nulls = Nulls.SKIP
+    )
+    public _FinalStage dateCreated(Optional<String> dateCreated) {
+      this.dateCreated = dateCreated;
+      return this;
+    }
+
+    @java.lang.Override
+    public _FinalStage abuseContacts(List<String> abuseContacts) {
+      this.abuseContacts = Optional.ofNullable(abuseContacts);
       return this;
     }
 
@@ -746,11 +741,8 @@ public final class AsnWhoisLookupResponseParsedWhoisResponseAutNumsItem {
         value = "abuse_contacts",
         nulls = Nulls.SKIP
     )
-    public _FinalStage abuseContacts(List<String> abuseContacts) {
-      this.abuseContacts.clear();
-      if (abuseContacts != null) {
-        this.abuseContacts.addAll(abuseContacts);
-      }
+    public _FinalStage abuseContacts(Optional<List<String>> abuseContacts) {
+      this.abuseContacts = abuseContacts;
       return this;
     }
 
@@ -778,6 +770,38 @@ public final class AsnWhoisLookupResponseParsedWhoisResponseAutNumsItem {
       if (techContacts != null) {
         this.techContacts.addAll(techContacts);
       }
+      return this;
+    }
+
+    @java.lang.Override
+    public _FinalStage asName(String asName) {
+      this.asName = Optional.ofNullable(asName);
+      return this;
+    }
+
+    @java.lang.Override
+    @JsonSetter(
+        value = "as_name",
+        nulls = Nulls.SKIP
+    )
+    public _FinalStage asName(Optional<String> asName) {
+      this.asName = asName;
+      return this;
+    }
+
+    @java.lang.Override
+    public _FinalStage asHandle(String asHandle) {
+      this.asHandle = Optional.ofNullable(asHandle);
+      return this;
+    }
+
+    @java.lang.Override
+    @JsonSetter(
+        value = "as_handle",
+        nulls = Nulls.SKIP
+    )
+    public _FinalStage asHandle(Optional<String> asHandle) {
+      this.asHandle = asHandle;
       return this;
     }
 

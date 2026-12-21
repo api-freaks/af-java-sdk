@@ -15,24 +15,22 @@ import com.fasterxml.jackson.annotation.Nulls;
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import java.lang.Object;
 import java.lang.String;
-import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Objects;
 import java.util.Optional;
-import org.jetbrains.annotations.NotNull;
 
 @JsonInclude(JsonInclude.Include.NON_ABSENT)
 @JsonDeserialize(
     builder = DomainSslChainLookupResponseSslCertificatesItemExtensions.Builder.class
 )
 public final class DomainSslChainLookupResponseSslCertificatesItemExtensions {
-  private final String authorityKeyIdentifier;
+  private final Optional<String> authorityKeyIdentifier;
 
-  private final String subjectKeyIdentifier;
+  private final Optional<String> subjectKeyIdentifier;
 
-  private final List<String> keyUsages;
+  private final Optional<List<String>> keyUsages;
 
   private final Optional<List<String>> extendedKeyUsages;
 
@@ -46,8 +44,9 @@ public final class DomainSslChainLookupResponseSslCertificatesItemExtensions {
 
   private final Map<String, Object> additionalProperties;
 
-  private DomainSslChainLookupResponseSslCertificatesItemExtensions(String authorityKeyIdentifier,
-      String subjectKeyIdentifier, List<String> keyUsages, Optional<List<String>> extendedKeyUsages,
+  private DomainSslChainLookupResponseSslCertificatesItemExtensions(
+      Optional<String> authorityKeyIdentifier, Optional<String> subjectKeyIdentifier,
+      Optional<List<String>> keyUsages, Optional<List<String>> extendedKeyUsages,
       Optional<List<String>> crlDistributionPoints,
       Optional<DomainSslChainLookupResponseSslCertificatesItemExtensionsAuthorityInfoAccess> authorityInfoAccess,
       Optional<DomainSslChainLookupResponseSslCertificatesItemExtensionsSubjectAlternativeNames> subjectAlternativeNames,
@@ -65,17 +64,17 @@ public final class DomainSslChainLookupResponseSslCertificatesItemExtensions {
   }
 
   @JsonProperty("authorityKeyIdentifier")
-  public String getAuthorityKeyIdentifier() {
+  public Optional<String> getAuthorityKeyIdentifier() {
     return authorityKeyIdentifier;
   }
 
   @JsonProperty("subjectKeyIdentifier")
-  public String getSubjectKeyIdentifier() {
+  public Optional<String> getSubjectKeyIdentifier() {
     return subjectKeyIdentifier;
   }
 
   @JsonProperty("keyUsages")
-  public List<String> getKeyUsages() {
+  public Optional<List<String>> getKeyUsages() {
     return keyUsages;
   }
 
@@ -132,86 +131,35 @@ public final class DomainSslChainLookupResponseSslCertificatesItemExtensions {
     return ObjectMappers.stringify(this);
   }
 
-  public static AuthorityKeyIdentifierStage builder() {
+  public static Builder builder() {
     return new Builder();
-  }
-
-  public interface AuthorityKeyIdentifierStage {
-    SubjectKeyIdentifierStage authorityKeyIdentifier(@NotNull String authorityKeyIdentifier);
-
-    Builder from(DomainSslChainLookupResponseSslCertificatesItemExtensions other);
-  }
-
-  public interface SubjectKeyIdentifierStage {
-    _FinalStage subjectKeyIdentifier(@NotNull String subjectKeyIdentifier);
-  }
-
-  public interface _FinalStage {
-    DomainSslChainLookupResponseSslCertificatesItemExtensions build();
-
-    _FinalStage additionalProperty(String key, Object value);
-
-    _FinalStage additionalProperties(Map<String, Object> additionalProperties);
-
-    _FinalStage keyUsages(List<String> keyUsages);
-
-    _FinalStage addKeyUsages(String keyUsages);
-
-    _FinalStage addAllKeyUsages(List<String> keyUsages);
-
-    _FinalStage extendedKeyUsages(Optional<List<String>> extendedKeyUsages);
-
-    _FinalStage extendedKeyUsages(List<String> extendedKeyUsages);
-
-    _FinalStage crlDistributionPoints(Optional<List<String>> crlDistributionPoints);
-
-    _FinalStage crlDistributionPoints(List<String> crlDistributionPoints);
-
-    _FinalStage authorityInfoAccess(
-        Optional<DomainSslChainLookupResponseSslCertificatesItemExtensionsAuthorityInfoAccess> authorityInfoAccess);
-
-    _FinalStage authorityInfoAccess(
-        DomainSslChainLookupResponseSslCertificatesItemExtensionsAuthorityInfoAccess authorityInfoAccess);
-
-    _FinalStage subjectAlternativeNames(
-        Optional<DomainSslChainLookupResponseSslCertificatesItemExtensionsSubjectAlternativeNames> subjectAlternativeNames);
-
-    _FinalStage subjectAlternativeNames(
-        DomainSslChainLookupResponseSslCertificatesItemExtensionsSubjectAlternativeNames subjectAlternativeNames);
-
-    _FinalStage certificatePolicies(
-        Optional<List<DomainSslChainLookupResponseSslCertificatesItemExtensionsCertificatePoliciesItem>> certificatePolicies);
-
-    _FinalStage certificatePolicies(
-        List<DomainSslChainLookupResponseSslCertificatesItemExtensionsCertificatePoliciesItem> certificatePolicies);
   }
 
   @JsonIgnoreProperties(
       ignoreUnknown = true
   )
-  public static final class Builder implements AuthorityKeyIdentifierStage, SubjectKeyIdentifierStage, _FinalStage {
-    private String authorityKeyIdentifier;
+  public static final class Builder {
+    private Optional<String> authorityKeyIdentifier = Optional.empty();
 
-    private String subjectKeyIdentifier;
+    private Optional<String> subjectKeyIdentifier = Optional.empty();
 
-    private Optional<List<DomainSslChainLookupResponseSslCertificatesItemExtensionsCertificatePoliciesItem>> certificatePolicies = Optional.empty();
-
-    private Optional<DomainSslChainLookupResponseSslCertificatesItemExtensionsSubjectAlternativeNames> subjectAlternativeNames = Optional.empty();
-
-    private Optional<DomainSslChainLookupResponseSslCertificatesItemExtensionsAuthorityInfoAccess> authorityInfoAccess = Optional.empty();
-
-    private Optional<List<String>> crlDistributionPoints = Optional.empty();
+    private Optional<List<String>> keyUsages = Optional.empty();
 
     private Optional<List<String>> extendedKeyUsages = Optional.empty();
 
-    private List<String> keyUsages = new ArrayList<>();
+    private Optional<List<String>> crlDistributionPoints = Optional.empty();
+
+    private Optional<DomainSslChainLookupResponseSslCertificatesItemExtensionsAuthorityInfoAccess> authorityInfoAccess = Optional.empty();
+
+    private Optional<DomainSslChainLookupResponseSslCertificatesItemExtensionsSubjectAlternativeNames> subjectAlternativeNames = Optional.empty();
+
+    private Optional<List<DomainSslChainLookupResponseSslCertificatesItemExtensionsCertificatePoliciesItem>> certificatePolicies = Optional.empty();
 
     private Map<String, Object> additionalProperties = new HashMap<>();
 
     private Builder() {
     }
 
-    @java.lang.Override
     public Builder from(DomainSslChainLookupResponseSslCertificatesItemExtensions other) {
       authorityKeyIdentifier(other.getAuthorityKeyIdentifier());
       subjectKeyIdentifier(other.getSubjectKeyIdentifier());
@@ -224,135 +172,124 @@ public final class DomainSslChainLookupResponseSslCertificatesItemExtensions {
       return this;
     }
 
-    @java.lang.Override
-    @JsonSetter("authorityKeyIdentifier")
-    public SubjectKeyIdentifierStage authorityKeyIdentifier(
-        @NotNull String authorityKeyIdentifier) {
-      this.authorityKeyIdentifier = Objects.requireNonNull(authorityKeyIdentifier, "authorityKeyIdentifier must not be null");
-      return this;
-    }
-
-    @java.lang.Override
-    @JsonSetter("subjectKeyIdentifier")
-    public _FinalStage subjectKeyIdentifier(@NotNull String subjectKeyIdentifier) {
-      this.subjectKeyIdentifier = Objects.requireNonNull(subjectKeyIdentifier, "subjectKeyIdentifier must not be null");
-      return this;
-    }
-
-    @java.lang.Override
-    public _FinalStage certificatePolicies(
-        List<DomainSslChainLookupResponseSslCertificatesItemExtensionsCertificatePoliciesItem> certificatePolicies) {
-      this.certificatePolicies = Optional.ofNullable(certificatePolicies);
-      return this;
-    }
-
-    @java.lang.Override
     @JsonSetter(
-        value = "certificatePolicies",
+        value = "authorityKeyIdentifier",
         nulls = Nulls.SKIP
     )
-    public _FinalStage certificatePolicies(
-        Optional<List<DomainSslChainLookupResponseSslCertificatesItemExtensionsCertificatePoliciesItem>> certificatePolicies) {
-      this.certificatePolicies = certificatePolicies;
+    public Builder authorityKeyIdentifier(Optional<String> authorityKeyIdentifier) {
+      this.authorityKeyIdentifier = authorityKeyIdentifier;
       return this;
     }
 
-    @java.lang.Override
-    public _FinalStage subjectAlternativeNames(
-        DomainSslChainLookupResponseSslCertificatesItemExtensionsSubjectAlternativeNames subjectAlternativeNames) {
-      this.subjectAlternativeNames = Optional.ofNullable(subjectAlternativeNames);
+    public Builder authorityKeyIdentifier(String authorityKeyIdentifier) {
+      this.authorityKeyIdentifier = Optional.ofNullable(authorityKeyIdentifier);
       return this;
     }
 
-    @java.lang.Override
     @JsonSetter(
-        value = "subjectAlternativeNames",
+        value = "subjectKeyIdentifier",
         nulls = Nulls.SKIP
     )
-    public _FinalStage subjectAlternativeNames(
-        Optional<DomainSslChainLookupResponseSslCertificatesItemExtensionsSubjectAlternativeNames> subjectAlternativeNames) {
-      this.subjectAlternativeNames = subjectAlternativeNames;
+    public Builder subjectKeyIdentifier(Optional<String> subjectKeyIdentifier) {
+      this.subjectKeyIdentifier = subjectKeyIdentifier;
       return this;
     }
 
-    @java.lang.Override
-    public _FinalStage authorityInfoAccess(
-        DomainSslChainLookupResponseSslCertificatesItemExtensionsAuthorityInfoAccess authorityInfoAccess) {
-      this.authorityInfoAccess = Optional.ofNullable(authorityInfoAccess);
+    public Builder subjectKeyIdentifier(String subjectKeyIdentifier) {
+      this.subjectKeyIdentifier = Optional.ofNullable(subjectKeyIdentifier);
       return this;
     }
 
-    @java.lang.Override
+    @JsonSetter(
+        value = "keyUsages",
+        nulls = Nulls.SKIP
+    )
+    public Builder keyUsages(Optional<List<String>> keyUsages) {
+      this.keyUsages = keyUsages;
+      return this;
+    }
+
+    public Builder keyUsages(List<String> keyUsages) {
+      this.keyUsages = Optional.ofNullable(keyUsages);
+      return this;
+    }
+
+    @JsonSetter(
+        value = "extendedKeyUsages",
+        nulls = Nulls.SKIP
+    )
+    public Builder extendedKeyUsages(Optional<List<String>> extendedKeyUsages) {
+      this.extendedKeyUsages = extendedKeyUsages;
+      return this;
+    }
+
+    public Builder extendedKeyUsages(List<String> extendedKeyUsages) {
+      this.extendedKeyUsages = Optional.ofNullable(extendedKeyUsages);
+      return this;
+    }
+
+    @JsonSetter(
+        value = "crlDistributionPoints",
+        nulls = Nulls.SKIP
+    )
+    public Builder crlDistributionPoints(Optional<List<String>> crlDistributionPoints) {
+      this.crlDistributionPoints = crlDistributionPoints;
+      return this;
+    }
+
+    public Builder crlDistributionPoints(List<String> crlDistributionPoints) {
+      this.crlDistributionPoints = Optional.ofNullable(crlDistributionPoints);
+      return this;
+    }
+
     @JsonSetter(
         value = "authorityInfoAccess",
         nulls = Nulls.SKIP
     )
-    public _FinalStage authorityInfoAccess(
+    public Builder authorityInfoAccess(
         Optional<DomainSslChainLookupResponseSslCertificatesItemExtensionsAuthorityInfoAccess> authorityInfoAccess) {
       this.authorityInfoAccess = authorityInfoAccess;
       return this;
     }
 
-    @java.lang.Override
-    public _FinalStage crlDistributionPoints(List<String> crlDistributionPoints) {
-      this.crlDistributionPoints = Optional.ofNullable(crlDistributionPoints);
+    public Builder authorityInfoAccess(
+        DomainSslChainLookupResponseSslCertificatesItemExtensionsAuthorityInfoAccess authorityInfoAccess) {
+      this.authorityInfoAccess = Optional.ofNullable(authorityInfoAccess);
       return this;
     }
 
-    @java.lang.Override
     @JsonSetter(
-        value = "crlDistributionPoints",
+        value = "subjectAlternativeNames",
         nulls = Nulls.SKIP
     )
-    public _FinalStage crlDistributionPoints(Optional<List<String>> crlDistributionPoints) {
-      this.crlDistributionPoints = crlDistributionPoints;
+    public Builder subjectAlternativeNames(
+        Optional<DomainSslChainLookupResponseSslCertificatesItemExtensionsSubjectAlternativeNames> subjectAlternativeNames) {
+      this.subjectAlternativeNames = subjectAlternativeNames;
       return this;
     }
 
-    @java.lang.Override
-    public _FinalStage extendedKeyUsages(List<String> extendedKeyUsages) {
-      this.extendedKeyUsages = Optional.ofNullable(extendedKeyUsages);
+    public Builder subjectAlternativeNames(
+        DomainSslChainLookupResponseSslCertificatesItemExtensionsSubjectAlternativeNames subjectAlternativeNames) {
+      this.subjectAlternativeNames = Optional.ofNullable(subjectAlternativeNames);
       return this;
     }
 
-    @java.lang.Override
     @JsonSetter(
-        value = "extendedKeyUsages",
+        value = "certificatePolicies",
         nulls = Nulls.SKIP
     )
-    public _FinalStage extendedKeyUsages(Optional<List<String>> extendedKeyUsages) {
-      this.extendedKeyUsages = extendedKeyUsages;
+    public Builder certificatePolicies(
+        Optional<List<DomainSslChainLookupResponseSslCertificatesItemExtensionsCertificatePoliciesItem>> certificatePolicies) {
+      this.certificatePolicies = certificatePolicies;
       return this;
     }
 
-    @java.lang.Override
-    public _FinalStage addAllKeyUsages(List<String> keyUsages) {
-      if (keyUsages != null) {
-        this.keyUsages.addAll(keyUsages);
-      }
+    public Builder certificatePolicies(
+        List<DomainSslChainLookupResponseSslCertificatesItemExtensionsCertificatePoliciesItem> certificatePolicies) {
+      this.certificatePolicies = Optional.ofNullable(certificatePolicies);
       return this;
     }
 
-    @java.lang.Override
-    public _FinalStage addKeyUsages(String keyUsages) {
-      this.keyUsages.add(keyUsages);
-      return this;
-    }
-
-    @java.lang.Override
-    @JsonSetter(
-        value = "keyUsages",
-        nulls = Nulls.SKIP
-    )
-    public _FinalStage keyUsages(List<String> keyUsages) {
-      this.keyUsages.clear();
-      if (keyUsages != null) {
-        this.keyUsages.addAll(keyUsages);
-      }
-      return this;
-    }
-
-    @java.lang.Override
     public DomainSslChainLookupResponseSslCertificatesItemExtensions build() {
       return new DomainSslChainLookupResponseSslCertificatesItemExtensions(authorityKeyIdentifier, subjectKeyIdentifier, keyUsages, extendedKeyUsages, crlDistributionPoints, authorityInfoAccess, subjectAlternativeNames, certificatePolicies, additionalProperties);
     }
@@ -365,13 +302,11 @@ public final class DomainSslChainLookupResponseSslCertificatesItemExtensions {
       this.additionalProperties.put(key, value);
     }
 
-    @java.lang.Override
     public Builder additionalProperty(String key, Object value) {
       this.additionalProperties.put(key, value);
       return this;
     }
 
-    @java.lang.Override
     public Builder additionalProperties(Map<String, Object> additionalProperties) {
       this.additionalProperties.putAll(additionalProperties);
       return this;

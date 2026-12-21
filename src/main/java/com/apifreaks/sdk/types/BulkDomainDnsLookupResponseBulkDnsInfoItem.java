@@ -39,7 +39,7 @@ public final class BulkDomainDnsLookupResponseBulkDnsInfoItem {
 
   private final Optional<String> ipAddress;
 
-  private final BulkDomainDnsLookupResponseBulkDnsInfoItemDnsTypes dnsTypes;
+  private final Optional<BulkDomainDnsLookupResponseBulkDnsInfoItemDnsTypes> dnsTypes;
 
   private final List<BulkDomainDnsLookupResponseBulkDnsInfoItemDnsRecordsItem> dnsRecords;
 
@@ -47,7 +47,7 @@ public final class BulkDomainDnsLookupResponseBulkDnsInfoItem {
 
   private BulkDomainDnsLookupResponseBulkDnsInfoItem(boolean status, String queryTime,
       Optional<String> domainName, Optional<Boolean> domainRegistered, Optional<String> ipAddress,
-      BulkDomainDnsLookupResponseBulkDnsInfoItemDnsTypes dnsTypes,
+      Optional<BulkDomainDnsLookupResponseBulkDnsInfoItemDnsTypes> dnsTypes,
       List<BulkDomainDnsLookupResponseBulkDnsInfoItemDnsRecordsItem> dnsRecords,
       Map<String, Object> additionalProperties) {
     this.status = status;
@@ -101,7 +101,7 @@ public final class BulkDomainDnsLookupResponseBulkDnsInfoItem {
   }
 
   @JsonProperty("dnsTypes")
-  public BulkDomainDnsLookupResponseBulkDnsInfoItemDnsTypes getDnsTypes() {
+  public Optional<BulkDomainDnsLookupResponseBulkDnsInfoItemDnsTypes> getDnsTypes() {
     return dnsTypes;
   }
 
@@ -155,11 +155,7 @@ public final class BulkDomainDnsLookupResponseBulkDnsInfoItem {
     /**
      * <p>Timestamp when the query was executed (format YYYY-MM-DD HH:mm:ss, not ISO 8601).</p>
      */
-    DnsTypesStage queryTime(@NotNull String queryTime);
-  }
-
-  public interface DnsTypesStage {
-    _FinalStage dnsTypes(@NotNull BulkDomainDnsLookupResponseBulkDnsInfoItemDnsTypes dnsTypes);
+    _FinalStage queryTime(@NotNull String queryTime);
   }
 
   public interface _FinalStage {
@@ -190,6 +186,10 @@ public final class BulkDomainDnsLookupResponseBulkDnsInfoItem {
 
     _FinalStage ipAddress(String ipAddress);
 
+    _FinalStage dnsTypes(Optional<BulkDomainDnsLookupResponseBulkDnsInfoItemDnsTypes> dnsTypes);
+
+    _FinalStage dnsTypes(BulkDomainDnsLookupResponseBulkDnsInfoItemDnsTypes dnsTypes);
+
     /**
      * <p>List of DNS records, each based on its type.</p>
      */
@@ -205,14 +205,14 @@ public final class BulkDomainDnsLookupResponseBulkDnsInfoItem {
   @JsonIgnoreProperties(
       ignoreUnknown = true
   )
-  public static final class Builder implements StatusStage, QueryTimeStage, DnsTypesStage, _FinalStage {
+  public static final class Builder implements StatusStage, QueryTimeStage, _FinalStage {
     private boolean status;
 
     private String queryTime;
 
-    private BulkDomainDnsLookupResponseBulkDnsInfoItemDnsTypes dnsTypes;
-
     private List<BulkDomainDnsLookupResponseBulkDnsInfoItemDnsRecordsItem> dnsRecords = new ArrayList<>();
+
+    private Optional<BulkDomainDnsLookupResponseBulkDnsInfoItemDnsTypes> dnsTypes = Optional.empty();
 
     private Optional<String> ipAddress = Optional.empty();
 
@@ -254,16 +254,8 @@ public final class BulkDomainDnsLookupResponseBulkDnsInfoItem {
      */
     @java.lang.Override
     @JsonSetter("queryTime")
-    public DnsTypesStage queryTime(@NotNull String queryTime) {
+    public _FinalStage queryTime(@NotNull String queryTime) {
       this.queryTime = Objects.requireNonNull(queryTime, "queryTime must not be null");
-      return this;
-    }
-
-    @java.lang.Override
-    @JsonSetter("dnsTypes")
-    public _FinalStage dnsTypes(
-        @NotNull BulkDomainDnsLookupResponseBulkDnsInfoItemDnsTypes dnsTypes) {
-      this.dnsTypes = Objects.requireNonNull(dnsTypes, "dnsTypes must not be null");
       return this;
     }
 
@@ -305,6 +297,23 @@ public final class BulkDomainDnsLookupResponseBulkDnsInfoItem {
       if (dnsRecords != null) {
         this.dnsRecords.addAll(dnsRecords);
       }
+      return this;
+    }
+
+    @java.lang.Override
+    public _FinalStage dnsTypes(BulkDomainDnsLookupResponseBulkDnsInfoItemDnsTypes dnsTypes) {
+      this.dnsTypes = Optional.ofNullable(dnsTypes);
+      return this;
+    }
+
+    @java.lang.Override
+    @JsonSetter(
+        value = "dnsTypes",
+        nulls = Nulls.SKIP
+    )
+    public _FinalStage dnsTypes(
+        Optional<BulkDomainDnsLookupResponseBulkDnsInfoItemDnsTypes> dnsTypes) {
+      this.dnsTypes = dnsTypes;
       return this;
     }
 
