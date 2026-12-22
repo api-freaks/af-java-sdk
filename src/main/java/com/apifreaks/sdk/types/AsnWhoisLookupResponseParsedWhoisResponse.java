@@ -34,11 +34,11 @@ public final class AsnWhoisLookupResponseParsedWhoisResponse {
 
   private final List<AsnWhoisLookupResponseParsedWhoisResponseAutNumsItem> autNums;
 
-  private final AsnWhoisLookupResponseParsedWhoisResponseOrganization organization;
+  private final Optional<AsnWhoisLookupResponseParsedWhoisResponseOrganization> organization;
 
   private final List<AsnWhoisLookupResponseParsedWhoisResponseTechnicalContactsItem> technicalContacts;
 
-  private final List<AsnWhoisLookupResponseParsedWhoisResponseAbuseContactsItem> abuseContacts;
+  private final Optional<List<AsnWhoisLookupResponseParsedWhoisResponseAbuseContactsItem>> abuseContacts;
 
   private final Optional<String> queryTime;
 
@@ -50,9 +50,9 @@ public final class AsnWhoisLookupResponseParsedWhoisResponse {
 
   private AsnWhoisLookupResponseParsedWhoisResponse(boolean status, String whoisServer,
       List<AsnWhoisLookupResponseParsedWhoisResponseAutNumsItem> autNums,
-      AsnWhoisLookupResponseParsedWhoisResponseOrganization organization,
+      Optional<AsnWhoisLookupResponseParsedWhoisResponseOrganization> organization,
       List<AsnWhoisLookupResponseParsedWhoisResponseTechnicalContactsItem> technicalContacts,
-      List<AsnWhoisLookupResponseParsedWhoisResponseAbuseContactsItem> abuseContacts,
+      Optional<List<AsnWhoisLookupResponseParsedWhoisResponseAbuseContactsItem>> abuseContacts,
       Optional<String> queryTime, Optional<String> rWhoisRawResponse,
       Optional<String> whoisRawResponse, Map<String, Object> additionalProperties) {
     this.status = status;
@@ -83,7 +83,7 @@ public final class AsnWhoisLookupResponseParsedWhoisResponse {
   }
 
   @JsonProperty("organization")
-  public AsnWhoisLookupResponseParsedWhoisResponseOrganization getOrganization() {
+  public Optional<AsnWhoisLookupResponseParsedWhoisResponseOrganization> getOrganization() {
     return organization;
   }
 
@@ -94,7 +94,8 @@ public final class AsnWhoisLookupResponseParsedWhoisResponse {
   }
 
   @JsonProperty("abuse_contacts")
-  public List<AsnWhoisLookupResponseParsedWhoisResponseAbuseContactsItem> getAbuseContacts() {
+  public Optional<List<AsnWhoisLookupResponseParsedWhoisResponseAbuseContactsItem>> getAbuseContacts(
+      ) {
     return abuseContacts;
   }
 
@@ -158,12 +159,7 @@ public final class AsnWhoisLookupResponseParsedWhoisResponse {
   }
 
   public interface WhoisServerStage {
-    OrganizationStage whoisServer(@NotNull String whoisServer);
-  }
-
-  public interface OrganizationStage {
-    _FinalStage organization(
-        @NotNull AsnWhoisLookupResponseParsedWhoisResponseOrganization organization);
+    _FinalStage whoisServer(@NotNull String whoisServer);
   }
 
   public interface _FinalStage {
@@ -179,6 +175,11 @@ public final class AsnWhoisLookupResponseParsedWhoisResponse {
 
     _FinalStage addAllAutNums(List<AsnWhoisLookupResponseParsedWhoisResponseAutNumsItem> autNums);
 
+    _FinalStage organization(
+        Optional<AsnWhoisLookupResponseParsedWhoisResponseOrganization> organization);
+
+    _FinalStage organization(AsnWhoisLookupResponseParsedWhoisResponseOrganization organization);
+
     _FinalStage technicalContacts(
         List<AsnWhoisLookupResponseParsedWhoisResponseTechnicalContactsItem> technicalContacts);
 
@@ -189,12 +190,9 @@ public final class AsnWhoisLookupResponseParsedWhoisResponse {
         List<AsnWhoisLookupResponseParsedWhoisResponseTechnicalContactsItem> technicalContacts);
 
     _FinalStage abuseContacts(
-        List<AsnWhoisLookupResponseParsedWhoisResponseAbuseContactsItem> abuseContacts);
+        Optional<List<AsnWhoisLookupResponseParsedWhoisResponseAbuseContactsItem>> abuseContacts);
 
-    _FinalStage addAbuseContacts(
-        AsnWhoisLookupResponseParsedWhoisResponseAbuseContactsItem abuseContacts);
-
-    _FinalStage addAllAbuseContacts(
+    _FinalStage abuseContacts(
         List<AsnWhoisLookupResponseParsedWhoisResponseAbuseContactsItem> abuseContacts);
 
     /**
@@ -222,12 +220,10 @@ public final class AsnWhoisLookupResponseParsedWhoisResponse {
   @JsonIgnoreProperties(
       ignoreUnknown = true
   )
-  public static final class Builder implements StatusStage, WhoisServerStage, OrganizationStage, _FinalStage {
+  public static final class Builder implements StatusStage, WhoisServerStage, _FinalStage {
     private boolean status;
 
     private String whoisServer;
-
-    private AsnWhoisLookupResponseParsedWhoisResponseOrganization organization;
 
     private Optional<String> whoisRawResponse = Optional.empty();
 
@@ -235,9 +231,11 @@ public final class AsnWhoisLookupResponseParsedWhoisResponse {
 
     private Optional<String> queryTime = Optional.empty();
 
-    private List<AsnWhoisLookupResponseParsedWhoisResponseAbuseContactsItem> abuseContacts = new ArrayList<>();
+    private Optional<List<AsnWhoisLookupResponseParsedWhoisResponseAbuseContactsItem>> abuseContacts = Optional.empty();
 
     private List<AsnWhoisLookupResponseParsedWhoisResponseTechnicalContactsItem> technicalContacts = new ArrayList<>();
+
+    private Optional<AsnWhoisLookupResponseParsedWhoisResponseOrganization> organization = Optional.empty();
 
     private List<AsnWhoisLookupResponseParsedWhoisResponseAutNumsItem> autNums = new ArrayList<>();
 
@@ -269,16 +267,8 @@ public final class AsnWhoisLookupResponseParsedWhoisResponse {
 
     @java.lang.Override
     @JsonSetter("whois_server")
-    public OrganizationStage whoisServer(@NotNull String whoisServer) {
+    public _FinalStage whoisServer(@NotNull String whoisServer) {
       this.whoisServer = Objects.requireNonNull(whoisServer, "whoisServer must not be null");
-      return this;
-    }
-
-    @java.lang.Override
-    @JsonSetter("organization")
-    public _FinalStage organization(
-        @NotNull AsnWhoisLookupResponseParsedWhoisResponseOrganization organization) {
-      this.organization = Objects.requireNonNull(organization, "organization must not be null");
       return this;
     }
 
@@ -352,18 +342,9 @@ public final class AsnWhoisLookupResponseParsedWhoisResponse {
     }
 
     @java.lang.Override
-    public _FinalStage addAllAbuseContacts(
+    public _FinalStage abuseContacts(
         List<AsnWhoisLookupResponseParsedWhoisResponseAbuseContactsItem> abuseContacts) {
-      if (abuseContacts != null) {
-        this.abuseContacts.addAll(abuseContacts);
-      }
-      return this;
-    }
-
-    @java.lang.Override
-    public _FinalStage addAbuseContacts(
-        AsnWhoisLookupResponseParsedWhoisResponseAbuseContactsItem abuseContacts) {
-      this.abuseContacts.add(abuseContacts);
+      this.abuseContacts = Optional.ofNullable(abuseContacts);
       return this;
     }
 
@@ -373,11 +354,8 @@ public final class AsnWhoisLookupResponseParsedWhoisResponse {
         nulls = Nulls.SKIP
     )
     public _FinalStage abuseContacts(
-        List<AsnWhoisLookupResponseParsedWhoisResponseAbuseContactsItem> abuseContacts) {
-      this.abuseContacts.clear();
-      if (abuseContacts != null) {
-        this.abuseContacts.addAll(abuseContacts);
-      }
+        Optional<List<AsnWhoisLookupResponseParsedWhoisResponseAbuseContactsItem>> abuseContacts) {
+      this.abuseContacts = abuseContacts;
       return this;
     }
 
@@ -408,6 +386,24 @@ public final class AsnWhoisLookupResponseParsedWhoisResponse {
       if (technicalContacts != null) {
         this.technicalContacts.addAll(technicalContacts);
       }
+      return this;
+    }
+
+    @java.lang.Override
+    public _FinalStage organization(
+        AsnWhoisLookupResponseParsedWhoisResponseOrganization organization) {
+      this.organization = Optional.ofNullable(organization);
+      return this;
+    }
+
+    @java.lang.Override
+    @JsonSetter(
+        value = "organization",
+        nulls = Nulls.SKIP
+    )
+    public _FinalStage organization(
+        Optional<AsnWhoisLookupResponseParsedWhoisResponseOrganization> organization) {
+      this.organization = organization;
       return this;
     }
 

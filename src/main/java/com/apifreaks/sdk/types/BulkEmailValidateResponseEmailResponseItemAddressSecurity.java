@@ -11,12 +11,14 @@ import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonSetter;
+import com.fasterxml.jackson.annotation.Nulls;
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import java.lang.Object;
 import java.lang.String;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.Objects;
+import java.util.Optional;
 import org.jetbrains.annotations.NotNull;
 
 @JsonInclude(JsonInclude.Include.NON_ABSENT)
@@ -30,9 +32,9 @@ public final class BulkEmailValidateResponseEmailResponseItemAddressSecurity {
 
   private final boolean isProxy;
 
-  private final String proxyType;
+  private final Optional<String> proxyType;
 
-  private final String proxyProvider;
+  private final Optional<String> proxyProvider;
 
   private final boolean isAnonymous;
 
@@ -49,9 +51,9 @@ public final class BulkEmailValidateResponseEmailResponseItemAddressSecurity {
   private final Map<String, Object> additionalProperties;
 
   private BulkEmailValidateResponseEmailResponseItemAddressSecurity(double threatScore,
-      boolean isTor, boolean isProxy, String proxyType, String proxyProvider, boolean isAnonymous,
-      boolean isKnownAttacker, boolean isSpam, boolean isBot, boolean isCloudProvider,
-      String cloudProvider, Map<String, Object> additionalProperties) {
+      boolean isTor, boolean isProxy, Optional<String> proxyType, Optional<String> proxyProvider,
+      boolean isAnonymous, boolean isKnownAttacker, boolean isSpam, boolean isBot,
+      boolean isCloudProvider, String cloudProvider, Map<String, Object> additionalProperties) {
     this.threatScore = threatScore;
     this.isTor = isTor;
     this.isProxy = isProxy;
@@ -82,12 +84,12 @@ public final class BulkEmailValidateResponseEmailResponseItemAddressSecurity {
   }
 
   @JsonProperty("proxy_type")
-  public String getProxyType() {
+  public Optional<String> getProxyType() {
     return proxyType;
   }
 
   @JsonProperty("proxy_provider")
-  public String getProxyProvider() {
+  public Optional<String> getProxyProvider() {
     return proxyProvider;
   }
 
@@ -161,15 +163,7 @@ public final class BulkEmailValidateResponseEmailResponseItemAddressSecurity {
   }
 
   public interface IsProxyStage {
-    ProxyTypeStage isProxy(boolean isProxy);
-  }
-
-  public interface ProxyTypeStage {
-    ProxyProviderStage proxyType(@NotNull String proxyType);
-  }
-
-  public interface ProxyProviderStage {
-    IsAnonymousStage proxyProvider(@NotNull String proxyProvider);
+    IsAnonymousStage isProxy(boolean isProxy);
   }
 
   public interface IsAnonymousStage {
@@ -202,21 +196,25 @@ public final class BulkEmailValidateResponseEmailResponseItemAddressSecurity {
     _FinalStage additionalProperty(String key, Object value);
 
     _FinalStage additionalProperties(Map<String, Object> additionalProperties);
+
+    _FinalStage proxyType(Optional<String> proxyType);
+
+    _FinalStage proxyType(String proxyType);
+
+    _FinalStage proxyProvider(Optional<String> proxyProvider);
+
+    _FinalStage proxyProvider(String proxyProvider);
   }
 
   @JsonIgnoreProperties(
       ignoreUnknown = true
   )
-  public static final class Builder implements ThreatScoreStage, IsTorStage, IsProxyStage, ProxyTypeStage, ProxyProviderStage, IsAnonymousStage, IsKnownAttackerStage, IsSpamStage, IsBotStage, IsCloudProviderStage, CloudProviderStage, _FinalStage {
+  public static final class Builder implements ThreatScoreStage, IsTorStage, IsProxyStage, IsAnonymousStage, IsKnownAttackerStage, IsSpamStage, IsBotStage, IsCloudProviderStage, CloudProviderStage, _FinalStage {
     private double threatScore;
 
     private boolean isTor;
 
     private boolean isProxy;
-
-    private String proxyType;
-
-    private String proxyProvider;
 
     private boolean isAnonymous;
 
@@ -229,6 +227,10 @@ public final class BulkEmailValidateResponseEmailResponseItemAddressSecurity {
     private boolean isCloudProvider;
 
     private String cloudProvider;
+
+    private Optional<String> proxyProvider = Optional.empty();
+
+    private Optional<String> proxyType = Optional.empty();
 
     private Map<String, Object> additionalProperties = new HashMap<>();
 
@@ -267,22 +269,8 @@ public final class BulkEmailValidateResponseEmailResponseItemAddressSecurity {
 
     @java.lang.Override
     @JsonSetter("is_proxy")
-    public ProxyTypeStage isProxy(boolean isProxy) {
+    public IsAnonymousStage isProxy(boolean isProxy) {
       this.isProxy = isProxy;
-      return this;
-    }
-
-    @java.lang.Override
-    @JsonSetter("proxy_type")
-    public ProxyProviderStage proxyType(@NotNull String proxyType) {
-      this.proxyType = Objects.requireNonNull(proxyType, "proxyType must not be null");
-      return this;
-    }
-
-    @java.lang.Override
-    @JsonSetter("proxy_provider")
-    public IsAnonymousStage proxyProvider(@NotNull String proxyProvider) {
-      this.proxyProvider = Objects.requireNonNull(proxyProvider, "proxyProvider must not be null");
       return this;
     }
 
@@ -325,6 +313,38 @@ public final class BulkEmailValidateResponseEmailResponseItemAddressSecurity {
     @JsonSetter("cloud_provider")
     public _FinalStage cloudProvider(@NotNull String cloudProvider) {
       this.cloudProvider = Objects.requireNonNull(cloudProvider, "cloudProvider must not be null");
+      return this;
+    }
+
+    @java.lang.Override
+    public _FinalStage proxyProvider(String proxyProvider) {
+      this.proxyProvider = Optional.ofNullable(proxyProvider);
+      return this;
+    }
+
+    @java.lang.Override
+    @JsonSetter(
+        value = "proxy_provider",
+        nulls = Nulls.SKIP
+    )
+    public _FinalStage proxyProvider(Optional<String> proxyProvider) {
+      this.proxyProvider = proxyProvider;
+      return this;
+    }
+
+    @java.lang.Override
+    public _FinalStage proxyType(String proxyType) {
+      this.proxyType = Optional.ofNullable(proxyType);
+      return this;
+    }
+
+    @java.lang.Override
+    @JsonSetter(
+        value = "proxy_type",
+        nulls = Nulls.SKIP
+    )
+    public _FinalStage proxyType(Optional<String> proxyType) {
+      this.proxyType = proxyType;
       return this;
     }
 

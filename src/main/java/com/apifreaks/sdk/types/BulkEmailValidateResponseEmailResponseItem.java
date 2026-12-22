@@ -40,9 +40,9 @@ public final class BulkEmailValidateResponseEmailResponseItem {
 
   private final BulkEmailValidateResponseEmailResponseItemDomain domain;
 
-  private final BulkEmailValidateResponseEmailResponseItemAccount account;
+  private final Optional<BulkEmailValidateResponseEmailResponseItemAccount> account;
 
-  private final BulkEmailValidateResponseEmailResponseItemDns dns;
+  private final Optional<BulkEmailValidateResponseEmailResponseItemDns> dns;
 
   private final Optional<String> ip;
 
@@ -54,8 +54,8 @@ public final class BulkEmailValidateResponseEmailResponseItem {
       Optional<String> name, Optional<String> reason,
       BulkEmailValidateResponseEmailResponseItemValidEmail validEmail, boolean validSyntax,
       BulkEmailValidateResponseEmailResponseItemDomain domain,
-      BulkEmailValidateResponseEmailResponseItemAccount account,
-      BulkEmailValidateResponseEmailResponseItemDns dns, Optional<String> ip,
+      Optional<BulkEmailValidateResponseEmailResponseItemAccount> account,
+      Optional<BulkEmailValidateResponseEmailResponseItemDns> dns, Optional<String> ip,
       Optional<BulkEmailValidateResponseEmailResponseItemAddress> address,
       Map<String, Object> additionalProperties) {
     this.success = success;
@@ -108,12 +108,12 @@ public final class BulkEmailValidateResponseEmailResponseItem {
   }
 
   @JsonProperty("account")
-  public BulkEmailValidateResponseEmailResponseItemAccount getAccount() {
+  public Optional<BulkEmailValidateResponseEmailResponseItemAccount> getAccount() {
     return account;
   }
 
   @JsonProperty("dns")
-  public BulkEmailValidateResponseEmailResponseItemDns getDns() {
+  public Optional<BulkEmailValidateResponseEmailResponseItemDns> getDns() {
     return dns;
   }
 
@@ -176,15 +176,7 @@ public final class BulkEmailValidateResponseEmailResponseItem {
   }
 
   public interface DomainStage {
-    AccountStage domain(@NotNull BulkEmailValidateResponseEmailResponseItemDomain domain);
-  }
-
-  public interface AccountStage {
-    DnsStage account(@NotNull BulkEmailValidateResponseEmailResponseItemAccount account);
-  }
-
-  public interface DnsStage {
-    _FinalStage dns(@NotNull BulkEmailValidateResponseEmailResponseItemDns dns);
+    _FinalStage domain(@NotNull BulkEmailValidateResponseEmailResponseItemDomain domain);
   }
 
   public interface _FinalStage {
@@ -202,6 +194,14 @@ public final class BulkEmailValidateResponseEmailResponseItem {
 
     _FinalStage reason(String reason);
 
+    _FinalStage account(Optional<BulkEmailValidateResponseEmailResponseItemAccount> account);
+
+    _FinalStage account(BulkEmailValidateResponseEmailResponseItemAccount account);
+
+    _FinalStage dns(Optional<BulkEmailValidateResponseEmailResponseItemDns> dns);
+
+    _FinalStage dns(BulkEmailValidateResponseEmailResponseItemDns dns);
+
     _FinalStage ip(Optional<String> ip);
 
     _FinalStage ip(String ip);
@@ -214,7 +214,7 @@ public final class BulkEmailValidateResponseEmailResponseItem {
   @JsonIgnoreProperties(
       ignoreUnknown = true
   )
-  public static final class Builder implements SuccessStage, EmailStage, ValidEmailStage, ValidSyntaxStage, DomainStage, AccountStage, DnsStage, _FinalStage {
+  public static final class Builder implements SuccessStage, EmailStage, ValidEmailStage, ValidSyntaxStage, DomainStage, _FinalStage {
     private boolean success;
 
     private String email;
@@ -225,13 +225,13 @@ public final class BulkEmailValidateResponseEmailResponseItem {
 
     private BulkEmailValidateResponseEmailResponseItemDomain domain;
 
-    private BulkEmailValidateResponseEmailResponseItemAccount account;
-
-    private BulkEmailValidateResponseEmailResponseItemDns dns;
-
     private Optional<BulkEmailValidateResponseEmailResponseItemAddress> address = Optional.empty();
 
     private Optional<String> ip = Optional.empty();
+
+    private Optional<BulkEmailValidateResponseEmailResponseItemDns> dns = Optional.empty();
+
+    private Optional<BulkEmailValidateResponseEmailResponseItemAccount> account = Optional.empty();
 
     private Optional<String> reason = Optional.empty();
 
@@ -289,22 +289,8 @@ public final class BulkEmailValidateResponseEmailResponseItem {
 
     @java.lang.Override
     @JsonSetter("domain")
-    public AccountStage domain(@NotNull BulkEmailValidateResponseEmailResponseItemDomain domain) {
+    public _FinalStage domain(@NotNull BulkEmailValidateResponseEmailResponseItemDomain domain) {
       this.domain = Objects.requireNonNull(domain, "domain must not be null");
-      return this;
-    }
-
-    @java.lang.Override
-    @JsonSetter("account")
-    public DnsStage account(@NotNull BulkEmailValidateResponseEmailResponseItemAccount account) {
-      this.account = Objects.requireNonNull(account, "account must not be null");
-      return this;
-    }
-
-    @java.lang.Override
-    @JsonSetter("dns")
-    public _FinalStage dns(@NotNull BulkEmailValidateResponseEmailResponseItemDns dns) {
-      this.dns = Objects.requireNonNull(dns, "dns must not be null");
       return this;
     }
 
@@ -338,6 +324,39 @@ public final class BulkEmailValidateResponseEmailResponseItem {
     )
     public _FinalStage ip(Optional<String> ip) {
       this.ip = ip;
+      return this;
+    }
+
+    @java.lang.Override
+    public _FinalStage dns(BulkEmailValidateResponseEmailResponseItemDns dns) {
+      this.dns = Optional.ofNullable(dns);
+      return this;
+    }
+
+    @java.lang.Override
+    @JsonSetter(
+        value = "dns",
+        nulls = Nulls.SKIP
+    )
+    public _FinalStage dns(Optional<BulkEmailValidateResponseEmailResponseItemDns> dns) {
+      this.dns = dns;
+      return this;
+    }
+
+    @java.lang.Override
+    public _FinalStage account(BulkEmailValidateResponseEmailResponseItemAccount account) {
+      this.account = Optional.ofNullable(account);
+      return this;
+    }
+
+    @java.lang.Override
+    @JsonSetter(
+        value = "account",
+        nulls = Nulls.SKIP
+    )
+    public _FinalStage account(
+        Optional<BulkEmailValidateResponseEmailResponseItemAccount> account) {
+      this.account = account;
       return this;
     }
 

@@ -29,11 +29,11 @@ import org.jetbrains.annotations.NotNull;
 public final class BulkEmailValidateResponseEmailResponseItemDomain {
   private final String name;
 
-  private final boolean disposable;
+  private final Optional<Boolean> disposable;
 
-  private final boolean spam;
+  private final Optional<Boolean> spam;
 
-  private final boolean free;
+  private final Optional<Boolean> free;
 
   private final Optional<Boolean> catchAll;
 
@@ -41,9 +41,9 @@ public final class BulkEmailValidateResponseEmailResponseItemDomain {
 
   private final Map<String, Object> additionalProperties;
 
-  private BulkEmailValidateResponseEmailResponseItemDomain(String name, boolean disposable,
-      boolean spam, boolean free, Optional<Boolean> catchAll, boolean validDomain,
-      Map<String, Object> additionalProperties) {
+  private BulkEmailValidateResponseEmailResponseItemDomain(String name,
+      Optional<Boolean> disposable, Optional<Boolean> spam, Optional<Boolean> free,
+      Optional<Boolean> catchAll, boolean validDomain, Map<String, Object> additionalProperties) {
     this.name = name;
     this.disposable = disposable;
     this.spam = spam;
@@ -59,17 +59,17 @@ public final class BulkEmailValidateResponseEmailResponseItemDomain {
   }
 
   @JsonProperty("disposable")
-  public boolean getDisposable() {
+  public Optional<Boolean> getDisposable() {
     return disposable;
   }
 
   @JsonProperty("spam")
-  public boolean getSpam() {
+  public Optional<Boolean> getSpam() {
     return spam;
   }
 
   @JsonProperty("free")
-  public boolean getFree() {
+  public Optional<Boolean> getFree() {
     return free;
   }
 
@@ -95,7 +95,7 @@ public final class BulkEmailValidateResponseEmailResponseItemDomain {
   }
 
   private boolean equalTo(BulkEmailValidateResponseEmailResponseItemDomain other) {
-    return name.equals(other.name) && disposable == other.disposable && spam == other.spam && free == other.free && catchAll.equals(other.catchAll) && validDomain == other.validDomain;
+    return name.equals(other.name) && disposable.equals(other.disposable) && spam.equals(other.spam) && free.equals(other.free) && catchAll.equals(other.catchAll) && validDomain == other.validDomain;
   }
 
   @java.lang.Override
@@ -113,21 +113,9 @@ public final class BulkEmailValidateResponseEmailResponseItemDomain {
   }
 
   public interface NameStage {
-    DisposableStage name(@NotNull String name);
+    ValidDomainStage name(@NotNull String name);
 
     Builder from(BulkEmailValidateResponseEmailResponseItemDomain other);
-  }
-
-  public interface DisposableStage {
-    SpamStage disposable(boolean disposable);
-  }
-
-  public interface SpamStage {
-    FreeStage spam(boolean spam);
-  }
-
-  public interface FreeStage {
-    ValidDomainStage free(boolean free);
   }
 
   public interface ValidDomainStage {
@@ -141,6 +129,18 @@ public final class BulkEmailValidateResponseEmailResponseItemDomain {
 
     _FinalStage additionalProperties(Map<String, Object> additionalProperties);
 
+    _FinalStage disposable(Optional<Boolean> disposable);
+
+    _FinalStage disposable(Boolean disposable);
+
+    _FinalStage spam(Optional<Boolean> spam);
+
+    _FinalStage spam(Boolean spam);
+
+    _FinalStage free(Optional<Boolean> free);
+
+    _FinalStage free(Boolean free);
+
     _FinalStage catchAll(Optional<Boolean> catchAll);
 
     _FinalStage catchAll(Boolean catchAll);
@@ -149,18 +149,18 @@ public final class BulkEmailValidateResponseEmailResponseItemDomain {
   @JsonIgnoreProperties(
       ignoreUnknown = true
   )
-  public static final class Builder implements NameStage, DisposableStage, SpamStage, FreeStage, ValidDomainStage, _FinalStage {
+  public static final class Builder implements NameStage, ValidDomainStage, _FinalStage {
     private String name;
-
-    private boolean disposable;
-
-    private boolean spam;
-
-    private boolean free;
 
     private boolean validDomain;
 
     private Optional<Boolean> catchAll = Optional.empty();
+
+    private Optional<Boolean> free = Optional.empty();
+
+    private Optional<Boolean> spam = Optional.empty();
+
+    private Optional<Boolean> disposable = Optional.empty();
 
     private Map<String, Object> additionalProperties = new HashMap<>();
 
@@ -180,29 +180,8 @@ public final class BulkEmailValidateResponseEmailResponseItemDomain {
 
     @java.lang.Override
     @JsonSetter("name")
-    public DisposableStage name(@NotNull String name) {
+    public ValidDomainStage name(@NotNull String name) {
       this.name = Objects.requireNonNull(name, "name must not be null");
-      return this;
-    }
-
-    @java.lang.Override
-    @JsonSetter("disposable")
-    public SpamStage disposable(boolean disposable) {
-      this.disposable = disposable;
-      return this;
-    }
-
-    @java.lang.Override
-    @JsonSetter("spam")
-    public FreeStage spam(boolean spam) {
-      this.spam = spam;
-      return this;
-    }
-
-    @java.lang.Override
-    @JsonSetter("free")
-    public ValidDomainStage free(boolean free) {
-      this.free = free;
       return this;
     }
 
@@ -226,6 +205,54 @@ public final class BulkEmailValidateResponseEmailResponseItemDomain {
     )
     public _FinalStage catchAll(Optional<Boolean> catchAll) {
       this.catchAll = catchAll;
+      return this;
+    }
+
+    @java.lang.Override
+    public _FinalStage free(Boolean free) {
+      this.free = Optional.ofNullable(free);
+      return this;
+    }
+
+    @java.lang.Override
+    @JsonSetter(
+        value = "free",
+        nulls = Nulls.SKIP
+    )
+    public _FinalStage free(Optional<Boolean> free) {
+      this.free = free;
+      return this;
+    }
+
+    @java.lang.Override
+    public _FinalStage spam(Boolean spam) {
+      this.spam = Optional.ofNullable(spam);
+      return this;
+    }
+
+    @java.lang.Override
+    @JsonSetter(
+        value = "spam",
+        nulls = Nulls.SKIP
+    )
+    public _FinalStage spam(Optional<Boolean> spam) {
+      this.spam = spam;
+      return this;
+    }
+
+    @java.lang.Override
+    public _FinalStage disposable(Boolean disposable) {
+      this.disposable = Optional.ofNullable(disposable);
+      return this;
+    }
+
+    @java.lang.Override
+    @JsonSetter(
+        value = "disposable",
+        nulls = Nulls.SKIP
+    )
+    public _FinalStage disposable(Optional<Boolean> disposable) {
+      this.disposable = disposable;
       return this;
     }
 

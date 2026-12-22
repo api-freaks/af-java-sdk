@@ -15,7 +15,6 @@ import com.fasterxml.jackson.annotation.Nulls;
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import java.lang.Object;
 import java.lang.String;
-import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -30,9 +29,9 @@ import org.jetbrains.annotations.NotNull;
 public final class AsnWhoisLookupResponseParsedWhoisResponseTechnicalContactsItem {
   private final String handle;
 
-  private final String name;
+  private final Optional<String> name;
 
-  private final List<String> email;
+  private final Optional<List<String>> email;
 
   private final Optional<List<String>> phone;
 
@@ -40,9 +39,9 @@ public final class AsnWhoisLookupResponseParsedWhoisResponseTechnicalContactsIte
 
   private final Map<String, Object> additionalProperties;
 
-  private AsnWhoisLookupResponseParsedWhoisResponseTechnicalContactsItem(String handle, String name,
-      List<String> email, Optional<List<String>> phone, Optional<String> source,
-      Map<String, Object> additionalProperties) {
+  private AsnWhoisLookupResponseParsedWhoisResponseTechnicalContactsItem(String handle,
+      Optional<String> name, Optional<List<String>> email, Optional<List<String>> phone,
+      Optional<String> source, Map<String, Object> additionalProperties) {
     this.handle = handle;
     this.name = name;
     this.email = email;
@@ -57,12 +56,12 @@ public final class AsnWhoisLookupResponseParsedWhoisResponseTechnicalContactsIte
   }
 
   @JsonProperty("name")
-  public String getName() {
+  public Optional<String> getName() {
     return name;
   }
 
   @JsonProperty("email")
-  public List<String> getEmail() {
+  public Optional<List<String>> getEmail() {
     return email;
   }
 
@@ -106,13 +105,9 @@ public final class AsnWhoisLookupResponseParsedWhoisResponseTechnicalContactsIte
   }
 
   public interface HandleStage {
-    NameStage handle(@NotNull String handle);
+    _FinalStage handle(@NotNull String handle);
 
     Builder from(AsnWhoisLookupResponseParsedWhoisResponseTechnicalContactsItem other);
-  }
-
-  public interface NameStage {
-    _FinalStage name(@NotNull String name);
   }
 
   public interface _FinalStage {
@@ -122,11 +117,13 @@ public final class AsnWhoisLookupResponseParsedWhoisResponseTechnicalContactsIte
 
     _FinalStage additionalProperties(Map<String, Object> additionalProperties);
 
+    _FinalStage name(Optional<String> name);
+
+    _FinalStage name(String name);
+
+    _FinalStage email(Optional<List<String>> email);
+
     _FinalStage email(List<String> email);
-
-    _FinalStage addEmail(String email);
-
-    _FinalStage addAllEmail(List<String> email);
 
     _FinalStage phone(Optional<List<String>> phone);
 
@@ -140,16 +137,16 @@ public final class AsnWhoisLookupResponseParsedWhoisResponseTechnicalContactsIte
   @JsonIgnoreProperties(
       ignoreUnknown = true
   )
-  public static final class Builder implements HandleStage, NameStage, _FinalStage {
+  public static final class Builder implements HandleStage, _FinalStage {
     private String handle;
-
-    private String name;
 
     private Optional<String> source = Optional.empty();
 
     private Optional<List<String>> phone = Optional.empty();
 
-    private List<String> email = new ArrayList<>();
+    private Optional<List<String>> email = Optional.empty();
+
+    private Optional<String> name = Optional.empty();
 
     private Map<String, Object> additionalProperties = new HashMap<>();
 
@@ -168,15 +165,8 @@ public final class AsnWhoisLookupResponseParsedWhoisResponseTechnicalContactsIte
 
     @java.lang.Override
     @JsonSetter("handle")
-    public NameStage handle(@NotNull String handle) {
+    public _FinalStage handle(@NotNull String handle) {
       this.handle = Objects.requireNonNull(handle, "handle must not be null");
-      return this;
-    }
-
-    @java.lang.Override
-    @JsonSetter("name")
-    public _FinalStage name(@NotNull String name) {
-      this.name = Objects.requireNonNull(name, "name must not be null");
       return this;
     }
 
@@ -213,16 +203,8 @@ public final class AsnWhoisLookupResponseParsedWhoisResponseTechnicalContactsIte
     }
 
     @java.lang.Override
-    public _FinalStage addAllEmail(List<String> email) {
-      if (email != null) {
-        this.email.addAll(email);
-      }
-      return this;
-    }
-
-    @java.lang.Override
-    public _FinalStage addEmail(String email) {
-      this.email.add(email);
+    public _FinalStage email(List<String> email) {
+      this.email = Optional.ofNullable(email);
       return this;
     }
 
@@ -231,11 +213,24 @@ public final class AsnWhoisLookupResponseParsedWhoisResponseTechnicalContactsIte
         value = "email",
         nulls = Nulls.SKIP
     )
-    public _FinalStage email(List<String> email) {
-      this.email.clear();
-      if (email != null) {
-        this.email.addAll(email);
-      }
+    public _FinalStage email(Optional<List<String>> email) {
+      this.email = email;
+      return this;
+    }
+
+    @java.lang.Override
+    public _FinalStage name(String name) {
+      this.name = Optional.ofNullable(name);
+      return this;
+    }
+
+    @java.lang.Override
+    @JsonSetter(
+        value = "name",
+        nulls = Nulls.SKIP
+    )
+    public _FinalStage name(Optional<String> name) {
+      this.name = name;
       return this;
     }
 

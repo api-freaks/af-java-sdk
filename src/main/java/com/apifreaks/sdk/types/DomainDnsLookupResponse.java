@@ -37,7 +37,7 @@ public final class DomainDnsLookupResponse {
 
   private final Optional<Boolean> domainRegistered;
 
-  private final DomainDnsLookupResponseDnsTypes dnsTypes;
+  private final Optional<DomainDnsLookupResponseDnsTypes> dnsTypes;
 
   private final List<DomainDnsLookupResponseDnsRecordsItem> dnsRecords;
 
@@ -46,7 +46,7 @@ public final class DomainDnsLookupResponse {
   private final Map<String, Object> additionalProperties;
 
   private DomainDnsLookupResponse(boolean status, String queryTime, Optional<String> domainName,
-      Optional<Boolean> domainRegistered, DomainDnsLookupResponseDnsTypes dnsTypes,
+      Optional<Boolean> domainRegistered, Optional<DomainDnsLookupResponseDnsTypes> dnsTypes,
       List<DomainDnsLookupResponseDnsRecordsItem> dnsRecords, Optional<String> ipAddress,
       Map<String, Object> additionalProperties) {
     this.status = status;
@@ -92,7 +92,7 @@ public final class DomainDnsLookupResponse {
   }
 
   @JsonProperty("dnsTypes")
-  public DomainDnsLookupResponseDnsTypes getDnsTypes() {
+  public Optional<DomainDnsLookupResponseDnsTypes> getDnsTypes() {
     return dnsTypes;
   }
 
@@ -154,11 +154,7 @@ public final class DomainDnsLookupResponse {
     /**
      * <p>Timestamp when the query was executed (format YYYY-MM-DD HH:mm:ss, not ISO 8601).</p>
      */
-    DnsTypesStage queryTime(@NotNull String queryTime);
-  }
-
-  public interface DnsTypesStage {
-    _FinalStage dnsTypes(@NotNull DomainDnsLookupResponseDnsTypes dnsTypes);
+    _FinalStage queryTime(@NotNull String queryTime);
   }
 
   public interface _FinalStage {
@@ -182,6 +178,10 @@ public final class DomainDnsLookupResponse {
 
     _FinalStage domainRegistered(Boolean domainRegistered);
 
+    _FinalStage dnsTypes(Optional<DomainDnsLookupResponseDnsTypes> dnsTypes);
+
+    _FinalStage dnsTypes(DomainDnsLookupResponseDnsTypes dnsTypes);
+
     /**
      * <p>List of DNS records, each based on its type.</p>
      */
@@ -202,16 +202,16 @@ public final class DomainDnsLookupResponse {
   @JsonIgnoreProperties(
       ignoreUnknown = true
   )
-  public static final class Builder implements StatusStage, QueryTimeStage, DnsTypesStage, _FinalStage {
+  public static final class Builder implements StatusStage, QueryTimeStage, _FinalStage {
     private boolean status;
 
     private String queryTime;
 
-    private DomainDnsLookupResponseDnsTypes dnsTypes;
-
     private Optional<String> ipAddress = Optional.empty();
 
     private List<DomainDnsLookupResponseDnsRecordsItem> dnsRecords = new ArrayList<>();
+
+    private Optional<DomainDnsLookupResponseDnsTypes> dnsTypes = Optional.empty();
 
     private Optional<Boolean> domainRegistered = Optional.empty();
 
@@ -251,15 +251,8 @@ public final class DomainDnsLookupResponse {
      */
     @java.lang.Override
     @JsonSetter("queryTime")
-    public DnsTypesStage queryTime(@NotNull String queryTime) {
+    public _FinalStage queryTime(@NotNull String queryTime) {
       this.queryTime = Objects.requireNonNull(queryTime, "queryTime must not be null");
-      return this;
-    }
-
-    @java.lang.Override
-    @JsonSetter("dnsTypes")
-    public _FinalStage dnsTypes(@NotNull DomainDnsLookupResponseDnsTypes dnsTypes) {
-      this.dnsTypes = Objects.requireNonNull(dnsTypes, "dnsTypes must not be null");
       return this;
     }
 
@@ -321,6 +314,22 @@ public final class DomainDnsLookupResponse {
       if (dnsRecords != null) {
         this.dnsRecords.addAll(dnsRecords);
       }
+      return this;
+    }
+
+    @java.lang.Override
+    public _FinalStage dnsTypes(DomainDnsLookupResponseDnsTypes dnsTypes) {
+      this.dnsTypes = Optional.ofNullable(dnsTypes);
+      return this;
+    }
+
+    @java.lang.Override
+    @JsonSetter(
+        value = "dnsTypes",
+        nulls = Nulls.SKIP
+    )
+    public _FinalStage dnsTypes(Optional<DomainDnsLookupResponseDnsTypes> dnsTypes) {
+      this.dnsTypes = dnsTypes;
       return this;
     }
 

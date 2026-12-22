@@ -40,9 +40,9 @@ public final class EmailValidateResponse {
 
   private final EmailValidateResponseDomain domain;
 
-  private final EmailValidateResponseAccount account;
+  private final Optional<EmailValidateResponseAccount> account;
 
-  private final EmailValidateResponseDns dns;
+  private final Optional<EmailValidateResponseDns> dns;
 
   private final Optional<String> ip;
 
@@ -52,8 +52,8 @@ public final class EmailValidateResponse {
 
   private EmailValidateResponse(boolean success, String email, Optional<String> name,
       Optional<String> reason, EmailValidateResponseValidEmail validEmail, boolean validSyntax,
-      EmailValidateResponseDomain domain, EmailValidateResponseAccount account,
-      EmailValidateResponseDns dns, Optional<String> ip,
+      EmailValidateResponseDomain domain, Optional<EmailValidateResponseAccount> account,
+      Optional<EmailValidateResponseDns> dns, Optional<String> ip,
       Optional<EmailValidateResponseAddress> address, Map<String, Object> additionalProperties) {
     this.success = success;
     this.email = email;
@@ -105,12 +105,12 @@ public final class EmailValidateResponse {
   }
 
   @JsonProperty("account")
-  public EmailValidateResponseAccount getAccount() {
+  public Optional<EmailValidateResponseAccount> getAccount() {
     return account;
   }
 
   @JsonProperty("dns")
-  public EmailValidateResponseDns getDns() {
+  public Optional<EmailValidateResponseDns> getDns() {
     return dns;
   }
 
@@ -172,15 +172,7 @@ public final class EmailValidateResponse {
   }
 
   public interface DomainStage {
-    AccountStage domain(@NotNull EmailValidateResponseDomain domain);
-  }
-
-  public interface AccountStage {
-    DnsStage account(@NotNull EmailValidateResponseAccount account);
-  }
-
-  public interface DnsStage {
-    _FinalStage dns(@NotNull EmailValidateResponseDns dns);
+    _FinalStage domain(@NotNull EmailValidateResponseDomain domain);
   }
 
   public interface _FinalStage {
@@ -198,6 +190,14 @@ public final class EmailValidateResponse {
 
     _FinalStage reason(String reason);
 
+    _FinalStage account(Optional<EmailValidateResponseAccount> account);
+
+    _FinalStage account(EmailValidateResponseAccount account);
+
+    _FinalStage dns(Optional<EmailValidateResponseDns> dns);
+
+    _FinalStage dns(EmailValidateResponseDns dns);
+
     _FinalStage ip(Optional<String> ip);
 
     _FinalStage ip(String ip);
@@ -210,7 +210,7 @@ public final class EmailValidateResponse {
   @JsonIgnoreProperties(
       ignoreUnknown = true
   )
-  public static final class Builder implements SuccessStage, EmailStage, ValidEmailStage, ValidSyntaxStage, DomainStage, AccountStage, DnsStage, _FinalStage {
+  public static final class Builder implements SuccessStage, EmailStage, ValidEmailStage, ValidSyntaxStage, DomainStage, _FinalStage {
     private boolean success;
 
     private String email;
@@ -221,13 +221,13 @@ public final class EmailValidateResponse {
 
     private EmailValidateResponseDomain domain;
 
-    private EmailValidateResponseAccount account;
-
-    private EmailValidateResponseDns dns;
-
     private Optional<EmailValidateResponseAddress> address = Optional.empty();
 
     private Optional<String> ip = Optional.empty();
+
+    private Optional<EmailValidateResponseDns> dns = Optional.empty();
+
+    private Optional<EmailValidateResponseAccount> account = Optional.empty();
 
     private Optional<String> reason = Optional.empty();
 
@@ -284,22 +284,8 @@ public final class EmailValidateResponse {
 
     @java.lang.Override
     @JsonSetter("domain")
-    public AccountStage domain(@NotNull EmailValidateResponseDomain domain) {
+    public _FinalStage domain(@NotNull EmailValidateResponseDomain domain) {
       this.domain = Objects.requireNonNull(domain, "domain must not be null");
-      return this;
-    }
-
-    @java.lang.Override
-    @JsonSetter("account")
-    public DnsStage account(@NotNull EmailValidateResponseAccount account) {
-      this.account = Objects.requireNonNull(account, "account must not be null");
-      return this;
-    }
-
-    @java.lang.Override
-    @JsonSetter("dns")
-    public _FinalStage dns(@NotNull EmailValidateResponseDns dns) {
-      this.dns = Objects.requireNonNull(dns, "dns must not be null");
       return this;
     }
 
@@ -332,6 +318,38 @@ public final class EmailValidateResponse {
     )
     public _FinalStage ip(Optional<String> ip) {
       this.ip = ip;
+      return this;
+    }
+
+    @java.lang.Override
+    public _FinalStage dns(EmailValidateResponseDns dns) {
+      this.dns = Optional.ofNullable(dns);
+      return this;
+    }
+
+    @java.lang.Override
+    @JsonSetter(
+        value = "dns",
+        nulls = Nulls.SKIP
+    )
+    public _FinalStage dns(Optional<EmailValidateResponseDns> dns) {
+      this.dns = dns;
+      return this;
+    }
+
+    @java.lang.Override
+    public _FinalStage account(EmailValidateResponseAccount account) {
+      this.account = Optional.ofNullable(account);
+      return this;
+    }
+
+    @java.lang.Override
+    @JsonSetter(
+        value = "account",
+        nulls = Nulls.SKIP
+    )
+    public _FinalStage account(Optional<EmailValidateResponseAccount> account) {
+      this.account = account;
       return this;
     }
 

@@ -16,6 +16,7 @@ import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonSetter;
 import com.fasterxml.jackson.annotation.Nulls;
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import java.lang.Boolean;
 import java.lang.Object;
 import java.lang.String;
 import java.util.HashMap;
@@ -37,7 +38,7 @@ public final class IbanValidateResponseBankData {
 
   private final Optional<String> branchCode;
 
-  private final String country;
+  private final Optional<String> country;
 
   private final String countryIso2;
 
@@ -47,7 +48,7 @@ public final class IbanValidateResponseBankData {
 
   private final Optional<String> account;
 
-  private final boolean sepa;
+  private final Optional<Boolean> sepa;
 
   private final Optional<String> branchName;
 
@@ -58,10 +59,10 @@ public final class IbanValidateResponseBankData {
   private final Map<String, Object> additionalProperties;
 
   private IbanValidateResponseBankData(Optional<String> bic, Optional<String> bank,
-      Optional<String> bankCode, Optional<String> branchCode, String country, String countryIso2,
-      Optional<String> city, Optional<String> address, Optional<String> account, boolean sepa,
-      Optional<String> branchName, Optional<String> institType, Optional<String> postalCode,
-      Map<String, Object> additionalProperties) {
+      Optional<String> bankCode, Optional<String> branchCode, Optional<String> country,
+      String countryIso2, Optional<String> city, Optional<String> address, Optional<String> account,
+      Optional<Boolean> sepa, Optional<String> branchName, Optional<String> institType,
+      Optional<String> postalCode, Map<String, Object> additionalProperties) {
     this.bic = bic;
     this.bank = bank;
     this.bankCode = bankCode;
@@ -114,7 +115,7 @@ public final class IbanValidateResponseBankData {
    * @return Country name extracted from IBAN.
    */
   @JsonProperty("country")
-  public String getCountry() {
+  public Optional<String> getCountry() {
     return country;
   }
 
@@ -154,7 +155,7 @@ public final class IbanValidateResponseBankData {
    * @return Indicates whether given IBAN country supports Single Euro Payments Area (SEPA)
    */
   @JsonProperty("sepa")
-  public boolean getSepa() {
+  public Optional<Boolean> getSepa() {
     return sepa;
   }
 
@@ -230,7 +231,7 @@ public final class IbanValidateResponseBankData {
   }
 
   private boolean equalTo(IbanValidateResponseBankData other) {
-    return bic.equals(other.bic) && bank.equals(other.bank) && bankCode.equals(other.bankCode) && branchCode.equals(other.branchCode) && country.equals(other.country) && countryIso2.equals(other.countryIso2) && city.equals(other.city) && address.equals(other.address) && account.equals(other.account) && sepa == other.sepa && branchName.equals(other.branchName) && institType.equals(other.institType) && postalCode.equals(other.postalCode);
+    return bic.equals(other.bic) && bank.equals(other.bank) && bankCode.equals(other.bankCode) && branchCode.equals(other.branchCode) && country.equals(other.country) && countryIso2.equals(other.countryIso2) && city.equals(other.city) && address.equals(other.address) && account.equals(other.account) && sepa.equals(other.sepa) && branchName.equals(other.branchName) && institType.equals(other.institType) && postalCode.equals(other.postalCode);
   }
 
   @java.lang.Override
@@ -243,31 +244,17 @@ public final class IbanValidateResponseBankData {
     return ObjectMappers.stringify(this);
   }
 
-  public static CountryStage builder() {
+  public static CountryIso2Stage builder() {
     return new Builder();
-  }
-
-  public interface CountryStage {
-    /**
-     * <p>Country name extracted from IBAN.</p>
-     */
-    CountryIso2Stage country(@NotNull String country);
-
-    Builder from(IbanValidateResponseBankData other);
   }
 
   public interface CountryIso2Stage {
     /**
      * <p>Alpha-2 standard country code extracted from IBAN.</p>
      */
-    SepaStage countryIso2(@NotNull String countryIso2);
-  }
+    _FinalStage countryIso2(@NotNull String countryIso2);
 
-  public interface SepaStage {
-    /**
-     * <p>Indicates whether given IBAN country supports Single Euro Payments Area (SEPA)</p>
-     */
-    _FinalStage sepa(boolean sepa);
+    Builder from(IbanValidateResponseBankData other);
   }
 
   public interface _FinalStage {
@@ -306,6 +293,13 @@ public final class IbanValidateResponseBankData {
     _FinalStage branchCode(String branchCode);
 
     /**
+     * <p>Country name extracted from IBAN.</p>
+     */
+    _FinalStage country(Optional<String> country);
+
+    _FinalStage country(String country);
+
+    /**
      * <p>City / branch name for respective bank extracted from IBAN for some countries.</p>
      */
     _FinalStage city(Optional<String> city);
@@ -325,6 +319,13 @@ public final class IbanValidateResponseBankData {
     _FinalStage account(Optional<String> account);
 
     _FinalStage account(String account);
+
+    /**
+     * <p>Indicates whether given IBAN country supports Single Euro Payments Area (SEPA)</p>
+     */
+    _FinalStage sepa(Optional<Boolean> sepa);
+
+    _FinalStage sepa(Boolean sepa);
 
     /**
      * <p>Name of the branch or office. Null when not resolvable.</p>
@@ -357,12 +358,8 @@ public final class IbanValidateResponseBankData {
   @JsonIgnoreProperties(
       ignoreUnknown = true
   )
-  public static final class Builder implements CountryStage, CountryIso2Stage, SepaStage, _FinalStage {
-    private String country;
-
+  public static final class Builder implements CountryIso2Stage, _FinalStage {
     private String countryIso2;
-
-    private boolean sepa;
 
     private Optional<String> postalCode = Optional.empty();
 
@@ -370,11 +367,15 @@ public final class IbanValidateResponseBankData {
 
     private Optional<String> branchName = Optional.empty();
 
+    private Optional<Boolean> sepa = Optional.empty();
+
     private Optional<String> account = Optional.empty();
 
     private Optional<String> address = Optional.empty();
 
     private Optional<String> city = Optional.empty();
+
+    private Optional<String> country = Optional.empty();
 
     private Optional<String> branchCode = Optional.empty();
 
@@ -408,35 +409,13 @@ public final class IbanValidateResponseBankData {
     }
 
     /**
-     * <p>Country name extracted from IBAN.</p>
-     * @return Reference to {@code this} so that method calls can be chained together.
-     */
-    @java.lang.Override
-    @JsonSetter("country")
-    public CountryIso2Stage country(@NotNull String country) {
-      this.country = Objects.requireNonNull(country, "country must not be null");
-      return this;
-    }
-
-    /**
      * <p>Alpha-2 standard country code extracted from IBAN.</p>
      * @return Reference to {@code this} so that method calls can be chained together.
      */
     @java.lang.Override
     @JsonSetter("country_iso2")
-    public SepaStage countryIso2(@NotNull String countryIso2) {
+    public _FinalStage countryIso2(@NotNull String countryIso2) {
       this.countryIso2 = Objects.requireNonNull(countryIso2, "countryIso2 must not be null");
-      return this;
-    }
-
-    /**
-     * <p>Indicates whether given IBAN country supports Single Euro Payments Area (SEPA)</p>
-     * @return Reference to {@code this} so that method calls can be chained together.
-     */
-    @java.lang.Override
-    @JsonSetter("sepa")
-    public _FinalStage sepa(boolean sepa) {
-      this.sepa = sepa;
       return this;
     }
 
@@ -564,6 +543,29 @@ public final class IbanValidateResponseBankData {
     }
 
     /**
+     * <p>Indicates whether given IBAN country supports Single Euro Payments Area (SEPA)</p>
+     * @return Reference to {@code this} so that method calls can be chained together.
+     */
+    @java.lang.Override
+    public _FinalStage sepa(Boolean sepa) {
+      this.sepa = Optional.ofNullable(sepa);
+      return this;
+    }
+
+    /**
+     * <p>Indicates whether given IBAN country supports Single Euro Payments Area (SEPA)</p>
+     */
+    @java.lang.Override
+    @JsonSetter(
+        value = "sepa",
+        nulls = Nulls.SKIP
+    )
+    public _FinalStage sepa(Optional<Boolean> sepa) {
+      this.sepa = sepa;
+      return this;
+    }
+
+    /**
      * <p>Account number extracted from IBAN</p>
      * @return Reference to {@code this} so that method calls can be chained together.
      */
@@ -629,6 +631,29 @@ public final class IbanValidateResponseBankData {
     )
     public _FinalStage city(Optional<String> city) {
       this.city = city;
+      return this;
+    }
+
+    /**
+     * <p>Country name extracted from IBAN.</p>
+     * @return Reference to {@code this} so that method calls can be chained together.
+     */
+    @java.lang.Override
+    public _FinalStage country(String country) {
+      this.country = Optional.ofNullable(country);
+      return this;
+    }
+
+    /**
+     * <p>Country name extracted from IBAN.</p>
+     */
+    @java.lang.Override
+    @JsonSetter(
+        value = "country",
+        nulls = Nulls.SKIP
+    )
+    public _FinalStage country(Optional<String> country) {
+      this.country = country;
       return this;
     }
 
