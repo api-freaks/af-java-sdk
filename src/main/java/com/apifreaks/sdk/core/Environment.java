@@ -20,6 +20,12 @@ public final class Environment {
   }
 
   public static Environment custom(String url) {
+    // Patched (fix_java_invalid_base_url.py, JV-BASEURL): a malformed URL used to surface as a
+    // NullPointerException on the first API call, from HttpUrl.parse(...) returning null.
+    if (url == null || okhttp3.HttpUrl.parse(url) == null) {
+      throw new ApifreaksApiException(
+          "Invalid base URL '" + url + "': expected an absolute http:// or https:// URL");
+    }
     return new Environment(url);
   }
 }
