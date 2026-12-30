@@ -13,10 +13,12 @@ import com.apifreaks.sdk.requests.AstronomyLookupV2Request;
 import com.apifreaks.sdk.requests.BulkCurrentWeatherRequest;
 import com.apifreaks.sdk.requests.BulkDisposableEmailCheckV2Request;
 import com.apifreaks.sdk.requests.BulkDomainAvailabilityCheckRequest;
+import com.apifreaks.sdk.requests.BulkDomainAvailabilityCheckV2Request;
 import com.apifreaks.sdk.requests.BulkDomainDnsLookupRequest;
 import com.apifreaks.sdk.requests.BulkDomainWhoisLookupRequest;
 import com.apifreaks.sdk.requests.BulkDomainWhoisLookupV2Request;
 import com.apifreaks.sdk.requests.BulkEmailValidateRequest;
+import com.apifreaks.sdk.requests.BulkEmailValidateV2Request;
 import com.apifreaks.sdk.requests.BulkGeolocationLookupRequest;
 import com.apifreaks.sdk.requests.BulkGeolocationLookupV2Request;
 import com.apifreaks.sdk.requests.BulkIpSecurityLookupRequest;
@@ -50,7 +52,9 @@ import com.apifreaks.sdk.requests.CurrencyTimeSeriesRequest;
 import com.apifreaks.sdk.requests.CurrentWeatherRequest;
 import com.apifreaks.sdk.requests.DisposableEmailCheckV2Request;
 import com.apifreaks.sdk.requests.DomainAvailabilityCheckRequest;
+import com.apifreaks.sdk.requests.DomainAvailabilityCheckV2Request;
 import com.apifreaks.sdk.requests.DomainAvailabilitySuggestionsRequest;
+import com.apifreaks.sdk.requests.DomainAvailabilitySuggestionsV2Request;
 import com.apifreaks.sdk.requests.DomainDnsHistoryRequest;
 import com.apifreaks.sdk.requests.DomainDnsLookupRequest;
 import com.apifreaks.sdk.requests.DomainDnsReverseRequest;
@@ -63,6 +67,7 @@ import com.apifreaks.sdk.requests.DomainWhoisLookupRequest;
 import com.apifreaks.sdk.requests.DomainWhoisLookupV2Request;
 import com.apifreaks.sdk.requests.DomainWhoisReverseRequest;
 import com.apifreaks.sdk.requests.EmailValidateRequest;
+import com.apifreaks.sdk.requests.EmailValidateV2Request;
 import com.apifreaks.sdk.requests.FloodForecastRequest;
 import com.apifreaks.sdk.requests.GeocoderReverseRequest;
 import com.apifreaks.sdk.requests.GeocoderSearchRequest;
@@ -86,6 +91,7 @@ import com.apifreaks.sdk.requests.IbanValidateRequest;
 import com.apifreaks.sdk.requests.IpSecurityLookupRequest;
 import com.apifreaks.sdk.requests.IpWhoisLookupRequest;
 import com.apifreaks.sdk.requests.MarineWeatherRequest;
+import com.apifreaks.sdk.requests.OcrPredictRequest;
 import com.apifreaks.sdk.requests.PdfCompressRequest;
 import com.apifreaks.sdk.requests.PdfConvertToBmpRequest;
 import com.apifreaks.sdk.requests.PdfConvertToGifRequest;
@@ -141,10 +147,12 @@ import com.apifreaks.sdk.types.AstronomyLookupV2Response;
 import com.apifreaks.sdk.types.BulkCurrentWeatherResponse;
 import com.apifreaks.sdk.types.BulkDisposableEmailCheckV2Response;
 import com.apifreaks.sdk.types.BulkDomainAvailabilityCheckResponse;
+import com.apifreaks.sdk.types.BulkDomainAvailabilityCheckV2Response;
 import com.apifreaks.sdk.types.BulkDomainDnsLookupResponse;
 import com.apifreaks.sdk.types.BulkDomainWhoisLookupResponse;
 import com.apifreaks.sdk.types.BulkDomainWhoisLookupV2Response;
 import com.apifreaks.sdk.types.BulkEmailValidateResponse;
+import com.apifreaks.sdk.types.BulkEmailValidateV2Response;
 import com.apifreaks.sdk.types.BulkGeolocationLookupResponseItem;
 import com.apifreaks.sdk.types.BulkGeolocationLookupV2ResponseItem;
 import com.apifreaks.sdk.types.BulkIpSecurityLookupResponseItem;
@@ -178,7 +186,9 @@ import com.apifreaks.sdk.types.CurrencyTimeSeriesResponse;
 import com.apifreaks.sdk.types.CurrentWeatherResponse;
 import com.apifreaks.sdk.types.DisposableEmailCheckV2Response;
 import com.apifreaks.sdk.types.DomainAvailabilityCheckResponse;
+import com.apifreaks.sdk.types.DomainAvailabilityCheckV2Response;
 import com.apifreaks.sdk.types.DomainAvailabilitySuggestionsResponse;
+import com.apifreaks.sdk.types.DomainAvailabilitySuggestionsV2Response;
 import com.apifreaks.sdk.types.DomainDnsHistoryResponse;
 import com.apifreaks.sdk.types.DomainDnsLookupResponse;
 import com.apifreaks.sdk.types.DomainDnsReverseResponse;
@@ -191,6 +201,7 @@ import com.apifreaks.sdk.types.DomainWhoisLookupResponse;
 import com.apifreaks.sdk.types.DomainWhoisLookupV2Response;
 import com.apifreaks.sdk.types.DomainWhoisReverseResponse;
 import com.apifreaks.sdk.types.EmailValidateResponse;
+import com.apifreaks.sdk.types.EmailValidateV2Response;
 import com.apifreaks.sdk.types.FloodForecastResponse;
 import com.apifreaks.sdk.types.GeocoderReverseResponse;
 import com.apifreaks.sdk.types.GeocoderSearchResponseItem;
@@ -213,6 +224,7 @@ import com.apifreaks.sdk.types.IbanValidateResponse;
 import com.apifreaks.sdk.types.IpSecurityLookupResponse;
 import com.apifreaks.sdk.types.IpWhoisLookupResponse;
 import com.apifreaks.sdk.types.MarineWeatherResponse;
+import com.apifreaks.sdk.types.OcrPredictResponse;
 import com.apifreaks.sdk.types.PdfCompressResponse;
 import com.apifreaks.sdk.types.PdfConvertToBmpResponse;
 import com.apifreaks.sdk.types.PdfConvertToGifResponse;
@@ -617,6 +629,36 @@ public class ApifreaksApiClient implements AutoCloseable {
   }
 
   /**
+   * Validates one email address and returns its deliverability status, reason, risk score, and domain, account and DNS details. Send <code>ip</code> to add geolocation and security data for that IP address.
+   */
+  public EmailValidateV2Response emailValidateV2(EmailValidateV2Request request) {
+    return this.rawClient.emailValidateV2(request).body();
+  }
+
+  /**
+   * Validates one email address and returns its deliverability status, reason, risk score, and domain, account and DNS details. Send <code>ip</code> to add geolocation and security data for that IP address.
+   */
+  public EmailValidateV2Response emailValidateV2(EmailValidateV2Request request,
+      RequestOptions requestOptions) {
+    return this.rawClient.emailValidateV2(request, requestOptions).body();
+  }
+
+  /**
+   * Validates up to <code>100</code> email addresses and returns one result for each, in the same order as the request.
+   */
+  public BulkEmailValidateV2Response bulkEmailValidateV2(BulkEmailValidateV2Request request) {
+    return this.rawClient.bulkEmailValidateV2(request).body();
+  }
+
+  /**
+   * Validates up to <code>100</code> email addresses and returns one result for each, in the same order as the request.
+   */
+  public BulkEmailValidateV2Response bulkEmailValidateV2(BulkEmailValidateV2Request request,
+      RequestOptions requestOptions) {
+    return this.rawClient.bulkEmailValidateV2(request, requestOptions).body();
+  }
+
+  /**
    * Validates a single phone number and returns detailed metadata including carrier, line type, geolocation, time zones, and standardized formats.
    */
   public PhoneValidateResponse phoneValidate(PhoneValidateRequest request) {
@@ -863,6 +905,54 @@ public class ApifreaksApiClient implements AutoCloseable {
   public BulkDomainWhoisLookupV2Response bulkDomainWhoisLookupV2(
       BulkDomainWhoisLookupV2Request request, RequestOptions requestOptions) {
     return this.rawClient.bulkDomainWhoisLookupV2(request, requestOptions).body();
+  }
+
+  /**
+   * The Domain Search API is designed to simplify the process of finding available domain names across all top-level domains (TLDs) and second-level domains (SLDs).
+   */
+  public DomainAvailabilityCheckV2Response domainAvailabilityCheckV2(
+      DomainAvailabilityCheckV2Request request) {
+    return this.rawClient.domainAvailabilityCheckV2(request).body();
+  }
+
+  /**
+   * The Domain Search API is designed to simplify the process of finding available domain names across all top-level domains (TLDs) and second-level domains (SLDs).
+   */
+  public DomainAvailabilityCheckV2Response domainAvailabilityCheckV2(
+      DomainAvailabilityCheckV2Request request, RequestOptions requestOptions) {
+    return this.rawClient.domainAvailabilityCheckV2(request, requestOptions).body();
+  }
+
+  /**
+   * Check the availability of a list of domains. Up to <code>100 entries per request</code>, counted before repeats are removed. Each entry is trimmed, lowercased, reduced from a URL or subdomain to the registrable domain and converted to Punycode when it is internationalised. The same text sent twice returns one result. Two spellings of one domain return two results and are billed as two.
+   */
+  public BulkDomainAvailabilityCheckV2Response bulkDomainAvailabilityCheckV2(
+      BulkDomainAvailabilityCheckV2Request request) {
+    return this.rawClient.bulkDomainAvailabilityCheckV2(request).body();
+  }
+
+  /**
+   * Check the availability of a list of domains. Up to <code>100 entries per request</code>, counted before repeats are removed. Each entry is trimmed, lowercased, reduced from a URL or subdomain to the registrable domain and converted to Punycode when it is internationalised. The same text sent twice returns one result. Two spellings of one domain return two results and are billed as two.
+   */
+  public BulkDomainAvailabilityCheckV2Response bulkDomainAvailabilityCheckV2(
+      BulkDomainAvailabilityCheckV2Request request, RequestOptions requestOptions) {
+    return this.rawClient.bulkDomainAvailabilityCheckV2(request, requestOptions).body();
+  }
+
+  /**
+   * The Domain Search API is designed to simplify the process of finding available domain names across all top-level domains (TLDs) and second-level domains (SLDs).
+   */
+  public DomainAvailabilitySuggestionsV2Response domainAvailabilitySuggestionsV2(
+      DomainAvailabilitySuggestionsV2Request request) {
+    return this.rawClient.domainAvailabilitySuggestionsV2(request).body();
+  }
+
+  /**
+   * The Domain Search API is designed to simplify the process of finding available domain names across all top-level domains (TLDs) and second-level domains (SLDs).
+   */
+  public DomainAvailabilitySuggestionsV2Response domainAvailabilitySuggestionsV2(
+      DomainAvailabilitySuggestionsV2Request request, RequestOptions requestOptions) {
+    return this.rawClient.domainAvailabilitySuggestionsV2(request, requestOptions).body();
   }
 
   /**
@@ -1392,6 +1482,21 @@ public class ApifreaksApiClient implements AutoCloseable {
   public BulkScreenshotCaptureResponse bulkScreenshotCapture(BulkScreenshotCaptureRequest request,
       RequestOptions requestOptions) {
     return this.rawClient.bulkScreenshotCapture(request, requestOptions).body();
+  }
+
+  /**
+   * Send an image, a PDF or a ZIP of images in the multipart field <code>file</code>, or a link in <code>url</code>. The response holds one entry in OCRText for each image, page, file or zone sent, in the order sent.
+   */
+  public OcrPredictResponse ocrPredict(Optional<File> file, OcrPredictRequest request) {
+    return this.rawClient.ocrPredict(file, request).body();
+  }
+
+  /**
+   * Send an image, a PDF or a ZIP of images in the multipart field <code>file</code>, or a link in <code>url</code>. The response holds one entry in OCRText for each image, page, file or zone sent, in the order sent.
+   */
+  public OcrPredictResponse ocrPredict(Optional<File> file, OcrPredictRequest request,
+      RequestOptions requestOptions) {
+    return this.rawClient.ocrPredict(file, request, requestOptions).body();
   }
 
   /**
