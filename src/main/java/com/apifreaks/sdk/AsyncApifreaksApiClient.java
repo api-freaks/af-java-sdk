@@ -92,6 +92,7 @@ import com.apifreaks.sdk.requests.IbanValidateRequest;
 import com.apifreaks.sdk.requests.IpSecurityLookupRequest;
 import com.apifreaks.sdk.requests.IpWhoisLookupRequest;
 import com.apifreaks.sdk.requests.MarineWeatherRequest;
+import com.apifreaks.sdk.requests.OcrPredictRequest;
 import com.apifreaks.sdk.requests.PdfCompressRequest;
 import com.apifreaks.sdk.requests.PdfConvertToBmpRequest;
 import com.apifreaks.sdk.requests.PdfConvertToGifRequest;
@@ -224,6 +225,7 @@ import com.apifreaks.sdk.types.IbanValidateResponse;
 import com.apifreaks.sdk.types.IpSecurityLookupResponse;
 import com.apifreaks.sdk.types.IpWhoisLookupResponse;
 import com.apifreaks.sdk.types.MarineWeatherResponse;
+import com.apifreaks.sdk.types.OcrPredictResponse;
 import com.apifreaks.sdk.types.PdfCompressResponse;
 import com.apifreaks.sdk.types.PdfConvertToBmpResponse;
 import com.apifreaks.sdk.types.PdfConvertToGifResponse;
@@ -2584,6 +2586,36 @@ public class AsyncApifreaksApiClient implements AutoCloseable {
       BulkScreenshotCaptureRequest request, RequestOptions requestOptions) {
     CompletableFuture<ApifreaksApiHttpResponse<BulkScreenshotCaptureResponse>> rawFuture = this.rawClient.bulkScreenshotCapture(request, requestOptions);
     CompletableFuture<BulkScreenshotCaptureResponse> future = rawFuture.thenApply(response -> response.body());
+    future.whenComplete((result_, throwable_) -> {
+      if (future.isCancelled()) {
+        rawFuture.cancel(true);
+      }
+    });
+    return future;
+  }
+
+  /**
+   * Send an image, a PDF or a ZIP of images in the multipart field <code>file</code>, or a link in <code>url</code>. The response holds one entry in OCRText for each image, page, file or zone sent, in the order sent.
+   */
+  public CompletableFuture<OcrPredictResponse> ocrPredict(Optional<File> file,
+      OcrPredictRequest request) {
+    CompletableFuture<ApifreaksApiHttpResponse<OcrPredictResponse>> rawFuture = this.rawClient.ocrPredict(file, request);
+    CompletableFuture<OcrPredictResponse> future = rawFuture.thenApply(response -> response.body());
+    future.whenComplete((result_, throwable_) -> {
+      if (future.isCancelled()) {
+        rawFuture.cancel(true);
+      }
+    });
+    return future;
+  }
+
+  /**
+   * Send an image, a PDF or a ZIP of images in the multipart field <code>file</code>, or a link in <code>url</code>. The response holds one entry in OCRText for each image, page, file or zone sent, in the order sent.
+   */
+  public CompletableFuture<OcrPredictResponse> ocrPredict(Optional<File> file,
+      OcrPredictRequest request, RequestOptions requestOptions) {
+    CompletableFuture<ApifreaksApiHttpResponse<OcrPredictResponse>> rawFuture = this.rawClient.ocrPredict(file, request, requestOptions);
+    CompletableFuture<OcrPredictResponse> future = rawFuture.thenApply(response -> response.body());
     future.whenComplete((result_, throwable_) -> {
       if (future.isCancelled()) {
         rawFuture.cancel(true);

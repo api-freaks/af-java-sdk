@@ -91,6 +91,7 @@ import com.apifreaks.sdk.requests.IbanValidateRequest;
 import com.apifreaks.sdk.requests.IpSecurityLookupRequest;
 import com.apifreaks.sdk.requests.IpWhoisLookupRequest;
 import com.apifreaks.sdk.requests.MarineWeatherRequest;
+import com.apifreaks.sdk.requests.OcrPredictRequest;
 import com.apifreaks.sdk.requests.PdfCompressRequest;
 import com.apifreaks.sdk.requests.PdfConvertToBmpRequest;
 import com.apifreaks.sdk.requests.PdfConvertToGifRequest;
@@ -223,6 +224,7 @@ import com.apifreaks.sdk.types.IbanValidateResponse;
 import com.apifreaks.sdk.types.IpSecurityLookupResponse;
 import com.apifreaks.sdk.types.IpWhoisLookupResponse;
 import com.apifreaks.sdk.types.MarineWeatherResponse;
+import com.apifreaks.sdk.types.OcrPredictResponse;
 import com.apifreaks.sdk.types.PdfCompressResponse;
 import com.apifreaks.sdk.types.PdfConvertToBmpResponse;
 import com.apifreaks.sdk.types.PdfConvertToGifResponse;
@@ -1480,6 +1482,21 @@ public class ApifreaksApiClient implements AutoCloseable {
   public BulkScreenshotCaptureResponse bulkScreenshotCapture(BulkScreenshotCaptureRequest request,
       RequestOptions requestOptions) {
     return this.rawClient.bulkScreenshotCapture(request, requestOptions).body();
+  }
+
+  /**
+   * Send an image, a PDF or a ZIP of images in the multipart field <code>file</code>, or a link in <code>url</code>. The response holds one entry in OCRText for each image, page, file or zone sent, in the order sent.
+   */
+  public OcrPredictResponse ocrPredict(Optional<File> file, OcrPredictRequest request) {
+    return this.rawClient.ocrPredict(file, request).body();
+  }
+
+  /**
+   * Send an image, a PDF or a ZIP of images in the multipart field <code>file</code>, or a link in <code>url</code>. The response holds one entry in OCRText for each image, page, file or zone sent, in the order sent.
+   */
+  public OcrPredictResponse ocrPredict(Optional<File> file, OcrPredictRequest request,
+      RequestOptions requestOptions) {
+    return this.rawClient.ocrPredict(file, request, requestOptions).body();
   }
 
   /**
